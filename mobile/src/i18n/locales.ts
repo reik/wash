@@ -48,6 +48,26 @@ export const translations = {
         owner_away: 'I was away',
       },
     },
+    report: {
+      title: 'Why are you reporting this?',
+      submit: 'Send report',
+      thanks: 'Thanks. We will review this.',
+      alreadyReported: 'You already reported this.',
+      failed: 'Something went wrong. Please try again.',
+      reasons: {
+        sexual: 'Sexual content',
+        violent: 'Violence',
+        hateful: 'Hateful',
+        harassment: 'Harassment',
+        spam: 'Spam',
+        other: 'Something else',
+      },
+    },
+    block: {
+      button: 'Block this person',
+      done: "Blocked. You won't see their plants.",
+      failed: 'Something went wrong. Please try again.',
+    },
     validation: {
       emailInvalid: 'Enter a valid email address',
       passwordTooShort: 'Use at least 8 characters',
@@ -123,6 +143,26 @@ export const translations = {
         leaning: '傾き',
         owner_away: '留守にした',
       },
+    },
+    report: {
+      title: 'この投稿を報告する理由は？',
+      submit: '報告を送る',
+      thanks: '報告ありがとうございます。確認します。',
+      alreadyReported: 'すでに報告済みです。',
+      failed: 'うまくいきませんでした。もう一度お試しください。',
+      reasons: {
+        sexual: '性的な内容',
+        violent: '暴力的な内容',
+        hateful: '差別的な内容',
+        harassment: 'いやがらせ',
+        spam: 'スパム',
+        other: 'その他',
+      },
+    },
+    block: {
+      button: 'この人をブロックする',
+      done: 'ブロックしました。この人の植物は表示されません。',
+      failed: 'うまくいきませんでした。もう一度お試しください。',
     },
     validation: {
       emailInvalid: '有効なメールアドレスを入力してください',
