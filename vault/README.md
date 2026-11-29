@@ -11,7 +11,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | [[plant-voice]] | building | Lines gated; chat design decides who sees a line |
 | [[photo-upload]] (F6) | building | Storage merged (#26); upload screen (#28) merged; signed URLs to show photos next |
 | [[plant-register]] (F9) | building | Database (#30), API (#31) and register screen (#35) merged; owner correction screen next |
-| [[report-block]] (F8) | building | Reports and blocks tables merged (#29); mobile controls next |
+| [[report-block]] (F8) | building | Tables (#29) and report form merged; block button goes on plant pages with F4 |
 | [[care-log]] (F12) | building | Events table (#32) and log screen (#37) merged |
 | [[photo-moments]] (F11) | building | Angle groups and avatar merged (#33); same-angle overlay next |
 | [[garden-home]] (F16) | building | Function (#34), latest moment and avatar (#36) and screen (#38) merged; decide whether `/garden` becomes home |
