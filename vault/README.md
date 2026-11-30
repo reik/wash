@@ -10,7 +10,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | [[content-moderation]] (F7) | building | Text, image, photo and line gates merged (#22–#25); plant identification merged with the register (#30) |
 | [[plant-voice]] | building | Lines gated; chat design decides who sees a line |
 | [[photo-upload]] (F6) | building | Storage merged (#26); upload screen (#28) merged; signed URLs to show photos next |
-| [[plant-register]] (F9) | building | Database (#30), API (#31) and register screen (#35) merged; owner correction screen next |
+| [[plant-register]] (F9) | building | Database (#30), API (#31) and register screen (#35) merged; correction screen in this PR; then re-check the photo identification flow end to end |
 | [[report-block]] (F8) | building | Tables (#29) and report form merged; block button goes on plant pages with F4 |
 | [[care-log]] (F12) | building | Events table (#32) and log screen (#37) merged |
 | [[photo-moments]] (F11) | building | Angle groups and avatar merged (#33); same-angle overlay next |
