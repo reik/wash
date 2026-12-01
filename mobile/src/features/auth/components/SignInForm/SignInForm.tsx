@@ -47,7 +47,7 @@ export function SignInForm() {
             value={field.value}
             onChangeText={field.onChange}
             onBlur={field.onBlur}
-            secureTextEntry
+            passwordToggle
             returnKeyType="go"
             onSubmitEditing={() => void submit()}
             inputRef={passwordRef}
