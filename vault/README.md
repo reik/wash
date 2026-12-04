@@ -6,7 +6,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 
 | Feature | Stage | Next action |
 |---|---|---|
-| [[app-shell]] (F1–F3) | building | Sign-in merged (#20, #21); report and block controls (F8 mobile) next |
+| [[app-shell]] (F1–F3) | building | Sign-in merged (#20, #21); auth gate in this PR (signed-out to sign-in, signed-in to garden); sign-up screen next |
 | [[content-moderation]] (F7) | building | Text, image, photo and line gates merged (#22–#25); plant identification merged with the register (#30) |
 | [[plant-voice]] | building | Lines gated; chat design decides who sees a line |
 | [[photo-upload]] (F6) | building | Storage merged (#26); upload screen (#28) merged; signed URLs to show photos next |
