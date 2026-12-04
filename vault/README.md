@@ -42,6 +42,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #36 | garden-home: avatar and latest moment | merged |
 | #37 | care-log: log screen | merged |
 | #38 | garden-home: garden screen | merged |
+| #45 | plant-voice: model bake-off runner | open |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.
