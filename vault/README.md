@@ -43,6 +43,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #37 | care-log: log screen | merged |
 | #38 | garden-home: garden screen | merged |
 | #45 | plant-voice: model bake-off runner | merged |
+| #46 | plant-voice: bake-off verdict | open |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.
