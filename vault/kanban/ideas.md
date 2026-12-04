@@ -14,6 +14,7 @@ kanban-plugin: basic
 
 ## In Progress
 
+- [ ] [[sign-up]] — F2: create an account with email and password, accept terms (EN and JA) #building
 - [ ] [[care-log]] — F12: owner logs care and life events (watered, repotted, moved); events are immutable and feed the plant voice #building
 
 - [ ] [[report-block]] — F8: report content by reason and block users; row-level security on both tables #building
