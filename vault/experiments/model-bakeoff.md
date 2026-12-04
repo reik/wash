@@ -1,8 +1,8 @@
 ---
 title: P0 — Model bake-off
-status: drafting
+status: building
 created: 2026-10-16
-updated: 2026-10-16
+updated: 2026-12-03
 tags: [experiment, voice, p0, llm]
 ---
 
@@ -25,7 +25,7 @@ Which language model writes the plants' lines? [[plant-voice]] and [[content-mod
 | A | `claude-sonnet-5-5` | Likely default for public lines |
 | B | `claude-haiku-5-5` | Cheapest Claude; the cost question |
 | C | `claude-opus-5-5` (optional) | Quality ceiling, to see what better looks like |
-| D | One other vendor's mid-tier model (optional) | Checks we are not missing something; pick at test time |
+| D | One other vendor's mid-tier model | Dropped on 2026-12-03 to keep the first run to one vendor and one key; can be added later |
 
 Check each vendor's current price and limits on the test day, and write them in the results table. Do not rely on this note for prices.
 
@@ -92,8 +92,22 @@ A model is **good enough for public lines** if all hold:
 Cost to project once prices are known: `lines per plant per day (≤3) × plants × (1 draft + ~10% regenerations + 1 translation) × price per line`.
 
 ## How to run it
-- **By hand (about an hour):** paste the prompt into each model's chat or console, 9 events × 2 languages × 2–4 models, then have someone else shuffle and hide the labels.
-- **By script:** a small script can run all combinations, shuffle, and write a blind sheet plus a key file. It needs API keys, which must stay in a local environment file that is never committed. Not written yet.
+The script is `mockups/model-bakeoff/bakeoff.py` (built 2026-12-03). It holds the nine events and the shared prompt, plus one added line, "Reply with the line only."
+
+```bash
+cd mockups/model-bakeoff
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+export ANTHROPIC_API_KEY=...            # in your own shell; never in a file in this repo
+.venv/bin/python bakeoff.py preview     # free: prints the prompts and the call count (54)
+.venv/bin/python bakeoff.py run         # costs money: writes out/scores.csv and out/key.json
+.venv/bin/python bakeoff.py score       # after scoring: prints the results table
+```
+
+Give the scorer `out/scores.csv` only, never `out/key.json`. They fill `score` with `y`, `m` or `n` (✅ / 😐 / ❌) and write the reason in `hard_fail` when one applies. `out/` is not committed.
+
+**Settings:** every model runs at effort `low` (`--effort` changes it), with no fallback model, so each line comes from the model named in the key. A refusal or cut-off shows in the sheet as `[stopped: …]`.
+
+**Cost:** 54 short calls; expected to be well under 1 USD (an estimate, not measured). The prices in the script are from 2026-11-03; check them on the test day.
 
 ## Open questions
 - Who scores blind? Better a plant-owning friend than the author of the prompt.
@@ -101,6 +115,7 @@ Cost to project once prices are known: `lines per plant per day (≤3) × plants
 - Should the kindness check be tested in the same round (give it 10 mean and 10 kind lines and see if it separates them)?
 
 ## Next steps
-- [ ] Decide: by hand or by script
-- [ ] Pick candidate D (or drop it)
+- [x] Decide: by hand or by script (script, 2026-12-03)
+- [x] Pick candidate D (dropped for the first run)
+- [ ] Find a blind scorer
 - [ ] Run, fill in the results table, write the verdict here and in the log
