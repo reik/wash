@@ -46,6 +46,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #45 | plant-voice: model bake-off runner | merged |
 | #46 | plant-voice: bake-off verdict | merged |
 | #47 | sign-up: API and validation | merged |
+| #48 | app-shell: sign-in keyboard fix | open |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.
