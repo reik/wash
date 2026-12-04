@@ -8,7 +8,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 |---|---|---|
 | [[app-shell]] (F1–F3) | building | Sign-in merged (#20, #21); auth gate in this PR (signed-out to sign-in, signed-in to garden); sign-up screen next |
 | [[content-moderation]] (F7) | building | Text, image, photo and line gates merged (#22–#25); plant identification merged with the register (#30) |
-| [[plant-voice]] | building | Lines gated; bake-off script ready ([[model-bakeoff]]): run it and score blind to choose the model |
+| [[plant-voice]] | building | Lines gated; Haiku chosen for now ([[model-bakeoff]]); tighten the prompt against invented details before drafting |
 | [[photo-upload]] (F6) | building | Storage merged (#26); upload screen (#28) merged; signed URLs to show photos next |
 | [[plant-register]] (F9) | building | Database (#30), API (#31) and register screen (#35) merged; correction screen in this PR; then re-check the photo identification flow end to end |
 | [[report-block]] (F8) | building | Tables (#29) and report form merged; block button goes on plant pages with F4 |
@@ -42,7 +42,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #36 | garden-home: avatar and latest moment | merged |
 | #37 | care-log: log screen | merged |
 | #38 | garden-home: garden screen | merged |
-| #45 | plant-voice: model bake-off runner | open |
+| #45 | plant-voice: model bake-off runner | merged |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.

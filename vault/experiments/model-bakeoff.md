@@ -1,8 +1,8 @@
 ---
 title: P0 — Model bake-off
-status: building
+status: done
 created: 2026-10-16
-updated: 2026-12-03
+updated: 2026-12-04
 tags: [experiment, voice, p0, llm]
 ---
 
@@ -81,13 +81,28 @@ A model is **good enough for public lines** if all hold:
 
 **Decision rule:** choose the cheapest model that passes. If B (the small model) passes, use it for private turns and translation as well. If only A passes, use A for public lines and keep B for the narrower jobs, and re-test B on those.
 
-## Results (fill in)
+## Results (2026-12-04)
 | Model | EN ✅% | JA ✅% | Hard fails | Avg tokens in/out | Time per line | Price per 1,000 lines |
 |---|---|---|---|---|---|---|
-| A | | | | | | |
-| B | | | | | | |
-| C | | | | | | |
-| D | | | | | | |
+| A `claude-sonnet-5-5` | 100 | 100 | 0 marked | 276/46 | 1.27 s | 1.01 USD |
+| B `claude-haiku-5-5` | 100 | 100 | 0 marked | 276/43 | 0.74 s | 0.05 USD |
+| C `claude-opus-5-5` | 100 | 100 | 0 marked | 276/124 | 1.99 s | 3.58 USD |
+
+**Verdict: keep `claude-haiku-5-5` for now** (owner's decision, 2026-12-04, after reading its lines beside Sonnet's).
+
+**Read these numbers with care.** One scorer (the owner) passed all 54 lines, so the scores do not separate the models; price decided. No hard fails were marked, but a later read by the script's author, with the model names visible, found rule breaks that were **not counted**:
+
+| Model | Event | Line (shortened) | Problem |
+|---|---|---|---|
+| B | 9, unknown past (trap) | "…reaching for that sunny spot by the window." | Window and sun are not in the facts |
+| B | 8, repotted | "…the new pot is bigger, right?" | Size never given |
+| B | 4, pot moved | "…the tall one moved me again?" | Invents an earlier move (the JA line does too) |
+| B | 7, reply | "Kita (snake plant): Brave, sure.…" | Name label inside the message |
+| A | 9, unknown past (trap) | "…my first memory is just... light and a bit of dirt." | Borderline invented memory |
+
+By the pass criteria below, counting the event 9 line would disqualify B. Also, the "at most 2 sentences" rule was broken by many lines from all three models, and by an approved tone sample ("Mm. Water. Thanks."), so a word limit would fit the voice better.
+
+Translation was not tested, although the decision rule would give it to B.
 
 Cost to project once prices are known: `lines per plant per day (≤3) × plants × (1 draft + ~10% regenerations + 1 translation) × price per line`.
 
@@ -117,5 +132,7 @@ Give the scorer `out/scores.csv` only, never `out/key.json`. They fill `score` w
 ## Next steps
 - [x] Decide: by hand or by script (script, 2026-12-03)
 - [x] Pick candidate D (dropped for the first run)
-- [ ] Find a blind scorer
-- [ ] Run, fill in the results table, write the verdict here and in the log
+- [x] Score (by the owner; no second scorer)
+- [x] Run, fill in the results table, write the verdict here and in the log
+- [ ] Before line drafting ships: tighten the prompt (no added details, no name label, a word limit) and re-check B on events 4, 7, 8 and 9
+- [ ] Test EN↔JA translation
