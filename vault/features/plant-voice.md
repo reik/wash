@@ -2,7 +2,7 @@
 title: Plant voice
 status: building
 created: 2026-10-02
-updated: 2026-11-19
+updated: 2026-12-04
 tags: [feature, ai, voice, personality]
 serves: [every-plant-has-a-past, sprout-day]
 ---
@@ -138,5 +138,6 @@ Example homeroom:
 - [ ] Write 20 sample lines per voice stage × 3 temperaments to test the tone
 - [ ] Add the voice test to the Sprout Weekend pilot plan ([[sprout-day]] experiment 3)
 - [ ] Draft the trait rule list with thresholds
-- [ ] Choose the model for lines: run the [[model-bakeoff]]
+- [x] Choose the model for lines: `claude-haiku-5-5` for now ([[model-bakeoff]], 2026-12-04)
+- [ ] Tighten the drafting prompt against invented details before drafting ships
 - [ ] Guardrail checks for drafts (invented fact, conversational feel): first live run in [[jev-checks]]; invented-fact check needs work
