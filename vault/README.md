@@ -47,6 +47,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #46 | plant-voice: bake-off verdict | merged |
 | #47 | sign-up: API and validation | merged |
 | #48 | app-shell: sign-in keyboard fix | merged |
+| #49 | sign-up: form and terms checkbox | open |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.
