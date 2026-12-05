@@ -48,6 +48,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #47 | sign-up: API and validation | merged |
 | #48 | app-shell: sign-in keyboard fix | merged |
 | #49 | sign-up: form and terms checkbox | merged |
+| #50 | sign-up: sign-up and terms screens | open |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.
