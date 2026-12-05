@@ -20,4 +20,20 @@ describe('authRedirectTarget', () => {
   it('should_keep_signed_in_user_where_they_are', () => {
     expect(authRedirectTarget({ signedIn: true, firstSegment: 'garden' })).toBeNull();
   });
+
+  it('should_keep_signed_out_user_on_sign_up', () => {
+    expect(authRedirectTarget({ signedIn: false, firstSegment: 'sign-up' })).toBeNull();
+  });
+
+  it('should_keep_signed_out_user_on_terms', () => {
+    expect(authRedirectTarget({ signedIn: false, firstSegment: 'terms' })).toBeNull();
+  });
+
+  it('should_send_signed_in_user_to_garden_when_on_sign_up', () => {
+    expect(authRedirectTarget({ signedIn: true, firstSegment: 'sign-up' })).toBe('/garden');
+  });
+
+  it('should_let_signed_in_user_read_the_terms', () => {
+    expect(authRedirectTarget({ signedIn: true, firstSegment: 'terms' })).toBeNull();
+  });
 });

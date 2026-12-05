@@ -19,6 +19,7 @@ export const translations = {
       password: 'Password',
       signIn: 'Sign in',
       createAccount: 'Create account',
+      haveAccount: 'I already have an account',
       acceptTerms: 'I accept the terms of use',
       readTerms: 'Read the terms',
       confirmEmail: 'Check your email to confirm your account.',
@@ -27,6 +28,11 @@ export const translations = {
       weakPassword: 'Choose a stronger password',
       signUpFailed: 'We could not create your account. Please try again.',
       required: 'Please sign in again',
+    },
+    terms: {
+      title: 'Terms of use',
+      back: 'Back',
+      placeholder: 'Placeholder: the real terms are not written yet. This text must be replaced before release.',
     },
     photo: {
       choose: 'Choose photo',
@@ -144,6 +150,7 @@ export const translations = {
       password: 'パスワード',
       signIn: 'サインイン',
       createAccount: 'アカウントを作成',
+      haveAccount: 'アカウントをお持ちの方',
       acceptTerms: '利用規約に同意します',
       readTerms: '利用規約を読む',
       confirmEmail: '確認メールを開いて、登録を完了してください。',
@@ -152,6 +159,11 @@ export const translations = {
       weakPassword: 'もっと強いパスワードにしてください',
       signUpFailed: 'アカウントを作成できませんでした。もう一度お試しください。',
       required: 'もう一度サインインしてください',
+    },
+    terms: {
+      title: '利用規約',
+      back: '戻る',
+      placeholder: '仮の文章です。正式な利用規約はまだありません。公開前に必ず差し替えます。',
     },
     photo: {
       choose: '写真を選ぶ',
