@@ -6,9 +6,9 @@ Single source of truth for where each feature stands. Read it at the start of a 
 
 | Feature | Stage | Next action |
 |---|---|---|
-| [[app-shell]] (F1–F3) | building | Sign-in merged (#20, #21); auth gate merged (#44); sign-up screens in review; fix landing on home instead of garden after sign-in |
+| [[app-shell]] (F1–F3) | building | Sign-in merged (#20, #21); auth gate merged (#44); sign-up screens merged (#50); fix for landing on home instead of garden after sign-in in review |
 | [[content-moderation]] (F7) | building | Text, image, photo and line gates merged (#22–#25); plant identification merged with the register (#30) |
-| [[sign-up]] (F2) | building | API and validation merged (#47); form merged (#49); sign-up and terms screens in review; then record terms acceptance server-side |
+| [[sign-up]] (F2) | building | API and validation merged (#47); form merged (#49); sign-up and terms screens merged (#50); then record terms acceptance server-side |
 | [[plant-voice]] | building | Lines gated; Haiku chosen for now ([[model-bakeoff]]); tighten the prompt against invented details before drafting |
 | [[photo-upload]] (F6) | building | Storage merged (#26); upload screen (#28) merged; signed URLs to show photos next |
 | [[plant-register]] (F9) | building | Database (#30), API (#31) and register screen (#35) merged; correction screen merged (#42); then re-check the photo identification flow end to end |
@@ -48,7 +48,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #47 | sign-up: API and validation | merged |
 | #48 | app-shell: sign-in keyboard fix | merged |
 | #49 | sign-up: form and terms checkbox | merged |
-| #50 | sign-up: sign-up and terms screens | open |
+| #50 | sign-up: sign-up and terms screens | merged |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.

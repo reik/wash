@@ -7,15 +7,21 @@ interface AuthGateProps {
   children: ReactNode;
 }
 
-/** Renders the app's screens only when the visitor is where their sign-in state allows. */
+/**
+ * Renders the app's screens once the sign-in state is known, and sends the visitor
+ * where that state allows. The screens stay mounted during a redirect: swapping them
+ * for the redirect would drop the navigator and lose the jump.
+ */
 export function AuthGate({ children }: AuthGateProps) {
   const { ready, target } = useAuthRedirect();
 
   if (!ready) {
     return null;
   }
-  if (target !== null) {
-    return <Redirect href={target} />;
-  }
-  return <>{children}</>;
+  return (
+    <>
+      {children}
+      {target !== null ? <Redirect href={target} /> : null}
+    </>
+  );
 }
