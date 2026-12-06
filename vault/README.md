@@ -49,6 +49,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #48 | app-shell: sign-in keyboard fix | merged |
 | #49 | sign-up: form and terms checkbox | merged |
 | #50 | sign-up: sign-up and terms screens | merged |
+| #51 | app-shell: land on the garden after sign-in | open |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.
