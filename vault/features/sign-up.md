@@ -45,6 +45,6 @@ None. This is build work.
 - [x] Sign-up API and validation (#47)
 - [x] Sign-up form with terms checkbox (EN and JA) (#49)
 - [x] Sign-up screen, terms screen, link from sign-in and redirect rules
-- [ ] Fix the auth gate: after sign-in the app lands on the home screen, not the garden
+- [x] Fix the auth gate: after sign-in the app lands on the garden, not the home screen
 - [ ] Record terms acceptance in a server-written table
 - [ ] Replace the placeholder terms
