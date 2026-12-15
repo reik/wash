@@ -50,6 +50,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #49 | sign-up: form and terms checkbox | merged |
 | #50 | sign-up: sign-up and terms screens | merged |
 | #51 | app-shell: land on the garden after sign-in | merged |
+| #52 | sign-up: record terms acceptance on the server | open |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.
