@@ -52,7 +52,13 @@ class PlanTests(unittest.TestCase):
 
     def test_should_mark_auth_user_as_confirmed_with_seed_id(self):
         step = next(s for s in load_dev.plan(LOCAL, SEED) if s.kind == "auth")
-        self.assertEqual(step.body, {"id": "u1", "email": "aiko@seed.sasawis.test", "email_confirm": True})
+        self.assertEqual(step.body["id"], "u1")
+        self.assertEqual(step.body["email"], "aiko@seed.sasawis.test")
+        self.assertIs(step.body["email_confirm"], True)
+
+    def test_should_send_a_terms_version_so_the_database_accepts_the_account(self):
+        step = next(s for s in load_dev.plan(LOCAL, SEED) if s.kind == "auth")
+        self.assertEqual(step.body["user_metadata"], {"terms_version": "seed"})
 
     def test_should_upsert_table_rows_so_reloads_are_safe(self):
         step = next(s for s in load_dev.plan(LOCAL, SEED) if s.kind == "table")
