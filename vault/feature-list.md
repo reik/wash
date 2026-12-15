@@ -18,7 +18,7 @@ Back to [[index]]
 | ID | Feature | Detail | Acceptance criteria | Pri | Data |
 |---|---|---|---|---|---|
 | F1 | iOS + Android apps | Expo RN + TS, one codebase, EAS Build/Submit; newest Expo SDK shipping React 19.x | Installs on both stores; camera, push, QR scan work | P1 | — |
-| F2 | Auth + minimal profile | Supabase Auth (email + Apple/Google); nickname + icon only; terms + age gate at signup | No real name/bio required; terms_accepted_at stored | P1 | profiles |
+| F2 | Auth + minimal profile | Supabase Auth (email + Apple/Google); nickname + icon only; terms + age gate at signup | No real name/bio required; terms version and time stored in `terms_acceptances` | P1 | profiles, terms_acceptances |
 | F3 | i18n EN + JA | i18next from first commit; UI strings + plant-line translation display | Full UI in both; no hardcoded strings | P1 | line_translations |
 | F4 | Web: landing + public plant pages | Vite + React 19 + Tailwind; QR short-code URL opens page without app; deep links into app | `/p/{short_code}` renders plant page; Universal Links/App Links | P1 | plants, lines (page) |
 | F5 | Push notifications | APNs/FCM via Expo; ≤2/day; owner TZ + quiet hours; kinds: digest, highlight, draft_waiting, handover | Cap enforced server-side; opt-out honored | P1 | notifications, profiles |
