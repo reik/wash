@@ -20,6 +20,8 @@ DEFAULT_URL = "http://127.0.0.1:56321"
 LOCAL_HOSTS = {"127.0.0.1", "localhost", "::1"}
 TABLE_ORDER = ("species", "profiles", "plants")
 TABLE_PREFER = "resolution=merge-duplicates,return=minimal"
+# The database refuses an account that sends no terms version.
+SEED_TERMS_VERSION = "seed"
 
 
 class NotLocalError(Exception):
@@ -48,7 +50,12 @@ def plan(url: str, seed: dict[str, list[dict[str, Any]]]) -> list[Step]:
             kind="auth",
             target="auth_users",
             path="/auth/v1/admin/users",
-            body={"id": u["id"], "email": u["email"], "email_confirm": True},
+            body={
+                "id": u["id"],
+                "email": u["email"],
+                "email_confirm": True,
+                "user_metadata": {"terms_version": SEED_TERMS_VERSION},
+            },
         )
         for u in seed["auth_users"]
     ]
