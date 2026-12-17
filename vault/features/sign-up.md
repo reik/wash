@@ -2,7 +2,7 @@
 title: Sign up (F2)
 status: building   # drafting → building → review → shipped
 created: 2026-12-04
-updated: 2026-12-15
+updated: 2026-12-17
 tags: [feature, p1, auth, safety]
 serves: [every-plant-has-a-past]
 ---
@@ -49,7 +49,7 @@ None. This is build work.
 - [x] Sign-up screen, terms screen, link from sign-in and redirect rules
 - [x] Fix the auth gate: after sign-in the app lands on the garden, not the home screen
 - [x] Record terms acceptance in a server-written table (database only; tested with pgTAP)
-- [ ] Stop the app sending its own `terms_accepted_at`; it is ignored now and the copy in user metadata is editable
+- [x] Stop the app sending its own `terms_accepted_at`; the server records the time (the metadata copy was editable)
 - [ ] Drop the unused `profiles.terms_accepted_at` column
-- [ ] Check sign-up end to end against the local stack once the migration is applied
+- [x] Check sign-up end to end against the local stack (2026-12-17): a version is accepted with the server clock; no version or a blank one is refused with `terms_not_accepted` and no account is made
 - [ ] Replace the placeholder terms

@@ -8,7 +8,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 |---|---|---|
 | [[app-shell]] (F1–F3) | building | Sign-in merged (#20, #21); auth gate merged (#44); sign-up screens merged (#50); sign-in now lands on the garden (#51) |
 | [[content-moderation]] (F7) | building | Text, image, photo and line gates merged (#22–#25); plant identification merged with the register (#30) |
-| [[sign-up]] (F2) | building | API and validation merged (#47); form merged (#49); sign-up and terms screens merged (#50); terms acceptance recorded server-side by a trigger (#52, merged); then the app stops sending its own timestamp |
+| [[sign-up]] (F2) | building | API and validation merged (#47); form merged (#49); sign-up and terms screens merged (#50); terms acceptance recorded server-side by a trigger (#52); the app now sends only the version; then drop the unused `profiles.terms_accepted_at` column and replace the placeholder terms |
 | [[plant-voice]] | building | Lines gated; Haiku chosen for now ([[model-bakeoff]]); tighten the prompt against invented details before drafting |
 | [[photo-upload]] (F6) | building | Storage merged (#26); upload screen (#28) merged; owner read policy for signed URLs in review (database only); then show photos in the app once you approve the mock |
 | [[plant-register]] (F9) | building | Database (#30), API (#31) and register screen (#35) merged; correction screen merged (#42); then re-check the photo identification flow end to end |
@@ -51,7 +51,8 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #50 | sign-up: sign-up and terms screens | merged |
 | #51 | app-shell: land on the garden after sign-in | merged |
 | #52 | sign-up: record terms acceptance on the server | merged |
-| #53 | photo-upload: owner read policy for stored photos | open |
+| #53 | photo-upload: owner read policy for stored photos | merged |
+| #54 | sign-up: stop sending a client-side terms acceptance time | merged |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.

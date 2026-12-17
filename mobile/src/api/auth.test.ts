@@ -78,9 +78,21 @@ describe('signUpWithPassword', () => {
 
     await signUpWithPassword(NEW_ACCOUNT);
 
-    expect(sent).toMatchObject({
-      data: { terms_version: TERMS_VERSION, terms_accepted_at: expect.any(String) },
-    });
+    expect(sent).toMatchObject({ data: { terms_version: TERMS_VERSION } });
+  });
+
+  it('should_not_send_its_own_acceptance_time_because_the_server_records_it', async () => {
+    let sent: { data?: Record<string, unknown> } = {};
+    server.use(
+      http.post(`${SUPABASE_URL}/auth/v1/signup`, async ({ request }) => {
+        sent = (await request.json()) as { data?: Record<string, unknown> };
+        return HttpResponse.json(NEW_USER);
+      }),
+    );
+
+    await signUpWithPassword(NEW_ACCOUNT);
+
+    expect(sent.data).not.toHaveProperty('terms_accepted_at');
   });
 
   it('should_throw_email_taken_when_the_account_already_exists', async () => {

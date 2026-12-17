@@ -35,7 +35,8 @@ export async function signUpWithPassword({ email, password }: SignUpInput): Prom
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { terms_version: TERMS_VERSION, terms_accepted_at: new Date().toISOString() } },
+    // Only the version: the database records the acceptance time itself.
+    options: { data: { terms_version: TERMS_VERSION } },
   });
 
   if (error) {
