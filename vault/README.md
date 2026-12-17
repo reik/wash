@@ -10,7 +10,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | [[content-moderation]] (F7) | building | Text, image, photo and line gates merged (#22–#25); plant identification merged with the register (#30) |
 | [[sign-up]] (F2) | building | API and validation merged (#47); form merged (#49); sign-up and terms screens merged (#50); then record terms acceptance server-side |
 | [[plant-voice]] | building | Lines gated; Haiku chosen for now ([[model-bakeoff]]); tighten the prompt against invented details before drafting |
-| [[photo-upload]] (F6) | building | Storage merged (#26); upload screen (#28) merged; signed URLs to show photos next |
+| [[photo-upload]] (F6) | building | Storage merged (#26); upload screen (#28) merged; owner read policy for signed URLs in review (database only); then show photos in the app once you approve the mock |
 | [[plant-register]] (F9) | building | Database (#30), API (#31) and register screen (#35) merged; correction screen merged (#42); then re-check the photo identification flow end to end |
 | [[report-block]] (F8) | building | Tables (#29) and report form merged; block button goes on plant pages with F4 |
 | [[care-log]] (F12) | building | Events table (#32) and log screen (#37) merged |
