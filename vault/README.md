@@ -52,6 +52,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #51 | app-shell: land on the garden after sign-in | merged |
 | #52 | sign-up: record terms acceptance on the server | merged |
 | #53 | photo-upload: owner read policy for stored photos | merged |
+| #54 | sign-up: stop sending a client-side terms acceptance time | merged |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.
