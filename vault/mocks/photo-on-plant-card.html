@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mock: photo on the plant card (F6)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media (prefers-reduced-motion: reduce) { .pulse { animation: none !important; } }
+  </style>
+</head>
+<body class="bg-[#fffdf8] text-[#1f3d2b] antialiased">
+  <!--
+    Static mock, hardcoded fake data. Matches the garden screen today: page #fffdf8,
+    card white with a #c9d6cc hairline and 12px radius, text #1f3d2b / #5d6b61.
+    New: a square photo on the left of each card. The "photo" here is a flat tint.
+    Section captions (the grey labels) belong to the mock, not the app.
+  -->
+  <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- 1. Normal: three plants, one with no avatar yet -->
+    <section aria-labelledby="s-normal" class="mb-12">
+      <p id="s-normal" class="mb-3 text-xs font-medium uppercase tracking-wider text-[#5d6b61]">Mock · normal</p>
+      <h1 class="mb-4 text-2xl font-bold">Today in my garden</h1>
+      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <li class="flex items-center gap-4 rounded-xl border border-[#c9d6cc] bg-white p-4">
+          <img alt="Fern, latest photo" width="80" height="80" class="size-20 shrink-0 rounded-lg object-cover bg-[#dfe8e1]"
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23cfdcd2'/%3E%3Cpath d='M40 70V30M40 50c-9-2-14-8-15-16M40 44c9-2 14-8 15-16M40 36c-6-2-9-6-10-11M40 32c6-2 9-6 10-11' stroke='%233f6b4f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+          <div class="min-w-0">
+            <h2 class="truncate text-lg font-bold">Fern</h2>
+            <p class="text-sm text-[#5d6b61]">Oslo</p>
+            <p class="text-sm text-[#5d6b61]">12 photos</p>
+            <p class="mt-1 text-sm">Last: Watered</p>
+          </div>
+        </li>
+        <li class="flex items-center gap-4 rounded-xl border border-[#c9d6cc] bg-white p-4">
+          <img alt="Cactus, latest photo" width="80" height="80" class="size-20 shrink-0 rounded-lg object-cover bg-[#dfe8e1]"
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23e6e3d6'/%3E%3Crect x='33' y='22' width='14' height='48' rx='7' fill='%236b8a73'/%3E%3Crect x='20' y='34' width='8' height='22' rx='4' fill='%236b8a73'/%3E%3Crect x='52' y='30' width='8' height='20' rx='4' fill='%236b8a73'/%3E%3C/svg%3E">
+          <div class="min-w-0">
+            <h2 class="truncate text-lg font-bold">Cactus</h2>
+            <p class="text-sm text-[#5d6b61]">Kyoto</p>
+            <p class="text-sm text-[#5d6b61]">3 photos</p>
+            <p class="mt-1 text-sm">Last: New leaf</p>
+          </div>
+        </li>
+        <li class="flex items-center gap-4 rounded-xl border border-[#c9d6cc] bg-white p-4">
+          <div aria-hidden="true" class="flex size-20 shrink-0 items-center justify-center rounded-lg bg-[#e8efe9] text-2xl font-medium text-[#3f6b4f]">M</div>
+          <div class="min-w-0">
+            <h2 class="truncate text-lg font-bold">Monstera</h2>
+            <p class="text-sm text-[#5d6b61]">Oslo</p>
+            <p class="text-sm text-[#5d6b61]">No photos yet</p>
+            <p class="mt-1 text-sm">Nothing logged yet</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2. Loading: the garden has loaded, the photo links are still being fetched -->
+    <section aria-labelledby="s-loading" class="mb-12">
+      <p id="s-loading" class="mb-3 text-xs font-medium uppercase tracking-wider text-[#5d6b61]">Mock · loading (photo link on its way; the text is already there)</p>
+      <h2 class="mb-4 text-2xl font-bold">Today in my garden</h2>
+      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <li class="flex items-center gap-4 rounded-xl border border-[#c9d6cc] bg-white p-4" aria-busy="true">
+          <div aria-hidden="true" class="pulse size-20 shrink-0 animate-pulse rounded-lg bg-[#e3ebe5]"></div>
+          <div class="min-w-0">
+            <h3 class="truncate text-lg font-bold">Fern</h3>
+            <p class="text-sm text-[#5d6b61]">Oslo</p>
+            <p class="text-sm text-[#5d6b61]">12 photos</p>
+            <p class="mt-1 text-sm">Last: Watered</p>
+          </div>
+        </li>
+        <li class="flex items-center gap-4 rounded-xl border border-[#c9d6cc] bg-white p-4" aria-busy="true">
+          <div aria-hidden="true" class="pulse size-20 shrink-0 animate-pulse rounded-lg bg-[#e3ebe5]"></div>
+          <div class="min-w-0">
+            <h3 class="truncate text-lg font-bold">Cactus</h3>
+            <p class="text-sm text-[#5d6b61]">Kyoto</p>
+            <p class="text-sm text-[#5d6b61]">3 photos</p>
+            <p class="mt-1 text-sm">Last: New leaf</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. Empty: no plants. Unchanged from today. -->
+    <section aria-labelledby="s-empty" class="mb-12">
+      <p id="s-empty" class="mb-3 text-xs font-medium uppercase tracking-wider text-[#5d6b61]">Mock · empty (unchanged from today)</p>
+      <p class="p-6 text-center text-base">No plants yet. Register one to start.</p>
+    </section>
+
+    <!-- 4. Error: one photo could not be loaded; the card keeps working -->
+    <section aria-labelledby="s-error" class="mb-12">
+      <p id="s-error" class="mb-3 text-xs font-medium uppercase tracking-wider text-[#5d6b61]">Mock · error (one photo failed; the rest of the card is fine)</p>
+      <h2 class="mb-4 text-2xl font-bold">Today in my garden</h2>
+      <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+        <li class="flex items-center gap-4 rounded-xl border border-[#c9d6cc] bg-white p-4">
+          <div aria-hidden="true" class="flex size-20 shrink-0 items-center justify-center rounded-lg bg-[#e8efe9] text-2xl font-medium text-[#3f6b4f]">F</div>
+          <div class="min-w-0">
+            <h3 class="truncate text-lg font-bold">Fern</h3>
+            <p class="text-sm text-[#5d6b61]">Oslo</p>
+            <p class="text-sm text-[#5d6b61]">12 photos</p>
+            <p class="mt-1 text-sm">Last: Watered</p>
+            <p class="mt-1 text-sm text-[#5d6b61]">Couldn't load the photo.</p>
+            <button type="button" class="-mx-2 inline-flex min-h-11 min-w-11 items-center rounded-md px-2 text-left text-sm font-medium text-[#2f5a40] underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f5a40]">
+              Try again
+            </button>
+          </div>
+        </li>
+      </ul>
+      <p class="mt-10 p-6 text-center text-sm text-[#b00020]" role="alert">Something went wrong. Please try again.</p>
+      <p class="text-center text-xs text-[#5d6b61]">(the whole-garden error, unchanged from today)</p>
+    </section>
+
+  </main>
+</body>
+</html>
