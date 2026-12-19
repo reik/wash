@@ -46,6 +46,10 @@ values
   ('00000000-0000-4000-8000-0000000000f6', '00000000-0000-4000-8000-0000000000c1', '00000000-0000-4000-8000-0000000000a2',
    'From the old home.', 'en', 'dropped', null, 'daytime', '2026-12-15', 'From the old home.', now() - interval '50 hours');
 
+-- The sent line keeps the expiry it had while it waited, now past.
+update public.lines set expires_at = created_at + interval '24 hours'
+  where id = '00000000-0000-4000-8000-0000000000f3';
+
 -- create-line names none of the new columns.
 insert into public.lines (id, plant_id, author_id, body, locale, moderation_status, moderation_checked_at)
 values
@@ -130,9 +134,19 @@ reset role;
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub": "00000000-0000-4000-8000-0000000000a1", "role": "authenticated"}', true);
 
+-- f1 to f6 cover every status; f6 and f7 were written by someone else.
 select set_eq(
-  $$select distinct status from public.lines where plant_id = '00000000-0000-4000-8000-0000000000c1'$$,
-  array['awaiting_owner', 'posted', 'kept_quiet', 'expired', 'dropped'],
+  $$select id from public.lines where plant_id = '00000000-0000-4000-8000-0000000000c1'
+    and id::text like '00000000-0000-4000-8000-0000000000f_'$$,
+  array[
+    '00000000-0000-4000-8000-0000000000f1'::uuid,
+    '00000000-0000-4000-8000-0000000000f2'::uuid,
+    '00000000-0000-4000-8000-0000000000f3'::uuid,
+    '00000000-0000-4000-8000-0000000000f4'::uuid,
+    '00000000-0000-4000-8000-0000000000f5'::uuid,
+    '00000000-0000-4000-8000-0000000000f6'::uuid,
+    '00000000-0000-4000-8000-0000000000f7'::uuid
+  ],
   'should_let_an_owner_read_their_plants_lines_in_every_status'
 );
 

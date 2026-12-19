@@ -99,7 +99,7 @@ Built in the database on 2026-12-18; nothing drafts yet.
 | `expired` | No answer within 24 hours. Worked out when the line is read |
 | `dropped` | Failed the checks; never offered |
 
-- A plant has at most one waiting or sent line per part of the day, so at most 3 a day. Kept-quiet, expired and dropped lines free the slot.
+- A plant has at most one waiting or sent line per part of the day, so at most 3 a day. Kept-quiet and dropped lines free the slot. A draft that timed out still holds its own date and part of the day.
 - The plant's owner reads all of its lines. Nobody else reads an unsent one.
 - Only the server writes lines and marks an event as used. The AI's original text is kept beside the owner's edit.
 - Columns and rules: [[data-model]].
