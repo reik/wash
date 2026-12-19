@@ -179,7 +179,7 @@ Built so far: `plant_id · author_id · body · locale · moderation_status · m
 | event_id? → plant_events | the real trigger (null only for handover intro) |
 | reply_to_line_id? | plot threads |
 | promoted_from_thread_id? → windowsill_threads | promote path |
-| status | `awaiting_owner \| posted \| kept_quiet \| expired \| dropped`; defaults to `posted` for the line gate (`create-line`). `held` and `rejected` come with human review |
+| status | `awaiting_owner \| posted \| kept_quiet \| expired \| dropped`; defaults to `posted` for the line gate (`create-line`, which no app screen calls; lines now come from drafts). A draft is answered through `respond-line` ([[plant-voice#Answering a draft]]). `held` and `rejected` come with human review |
 | daypart | `morning \| daytime \| evening` |
 | spoken_date | date in the owner's time zone |
 | draft_body | the AI's text as drafted, kept when the owner edits `body` |

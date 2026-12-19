@@ -89,7 +89,7 @@ Example homeroom:
 - **AI drafts are moderated before the owner even sees them**, and owner edits are moderated again before posting: sexual, violent, discriminatory or hurtful content never posts, and an extra kindness check catches mild unkindness. See [[content-moderation]].
 
 ### Draft states
-Built in the database on 2026-12-18; nothing drafts yet.
+Built in the database, and the server side of the owner's answer (`respond-line`), on 2026-12-18; nothing drafts yet.
 
 | Status | Meaning |
 |---|---|
@@ -103,6 +103,27 @@ Built in the database on 2026-12-18; nothing drafts yet.
 - The plant's owner reads all of its lines. Nobody else reads an unsent one.
 - Only the server writes lines and marks an event as used. The AI's original text is kept beside the owner's edit.
 - Columns and rules: [[data-model]].
+
+### Answering a draft
+Lines now come from drafts. The older `create-line` gate, which saves a line the owner wrote, is left as it is; no app screen calls it.
+
+`respond-line` takes `lineId`, an `action` (`send`, `edit`, `keep_quiet`) and, for an edit, `body`. Only the plant's current owner may answer, and only a waiting draft that has not expired.
+
+| Answer | Result |
+|---|---|
+| Send | `posted`, sent time set |
+| Edit | At most 120 characters. Links, emails, phone numbers and social handles are refused (English and Japanese forms), then the text check runs. On pass the edit is posted and the AI's text is kept |
+| Keep quiet | `kept_quiet` |
+
+| Code | Error | When |
+|---|---|---|
+| 401 | `unauthorized` | Not signed in |
+| 403 | `forbidden` | Not the owner, or no such line |
+| 409 | `draft_closed` | Expired or already answered, including a second tap |
+| 422 | `text_flagged` | An edit was refused; no reason is given |
+| 503 | `moderation_unavailable` | The text check could not run; nothing is posted |
+
+A bad request gets 400. The contact rules catch the usual spellings, not every disguise (spelled-out numbers, spaced letters).
 
 ## Personality engine
 **Layer 1: species temperament** (curated table; start with about 50 common houseplants plus each year's Sprout Day species):
