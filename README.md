@@ -1,2 +1,4 @@
 # wash
 Ideation vault for a hobby plant app: ideas, features and research
+
+The app is being built here too. Start with [the status table](vault/README.md). Database migrations are in `supabase/migrations`; with a local stack running (`supabase start`), `supabase test db` runs their tests.

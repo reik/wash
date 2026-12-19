@@ -2,7 +2,7 @@
 title: Plant voice
 status: building
 created: 2026-10-02
-updated: 2026-12-04
+updated: 2026-12-18
 tags: [feature, ai, voice, personality]
 serves: [every-plant-has-a-past, sprout-day]
 ---
@@ -87,6 +87,22 @@ Example homeroom:
 - No human names, addresses or owner details in lines.
 - Owner edits are length-limited and filtered for links and contact info, so the edit box can't become a hidden person-to-person messaging channel. One-tap report.
 - **AI drafts are moderated before the owner even sees them**, and owner edits are moderated again before posting: sexual, violent, discriminatory or hurtful content never posts, and an extra kindness check catches mild unkindness. See [[content-moderation]].
+
+### Draft states
+Built in the database on 2026-12-18; nothing drafts yet.
+
+| Status | Meaning |
+|---|---|
+| `awaiting_owner` | Drafted, only the owner sees it |
+| `posted` | Sent |
+| `kept_quiet` | The owner chose not to send it |
+| `expired` | No answer within 24 hours. Worked out when the line is read |
+| `dropped` | Failed the checks; never offered |
+
+- A plant has at most one waiting or sent line per part of the day, so at most 3 a day. Kept-quiet, expired and dropped lines free the slot.
+- The plant's owner reads all of its lines. Nobody else reads an unsent one.
+- Only the server writes lines and marks an event as used. The AI's original text is kept beside the owner's edit.
+- Columns and rules: [[data-model]].
 
 ## Personality engine
 **Layer 1: species temperament** (curated table; start with about 50 common houseplants plus each year's Sprout Day species):
