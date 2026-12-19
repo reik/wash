@@ -1,5 +1,9 @@
 {
+  "tasks": {
+    "test": "deno test --allow-env"
+  },
   "imports": {
+    "@anthropic-ai/sdk": "npm:@anthropic-ai/sdk@^1",
     "@std/assert": "jsr:@std/assert@^1",
     "@supabase/supabase-js": "npm:@supabase/supabase-js@2"
   }
