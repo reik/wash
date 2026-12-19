@@ -10,31 +10,42 @@ const DISGUISES: [RegExp, string][] = [
   [/\s+dot\s+(?=(?:com|net|org|jp)(?![a-z0-9]))/g, '.'],
 ];
 
-const LINK = /https?:\/\/|www\.|[\p{L}\p{N}-]\.(?:com|net|org|jp|io|co|me|ee|ly|gg|tv|app|dev|info|biz|xyz|uk|us|shop|site|online|link|page)(?![a-z0-9])/u;
+// Before a slash any ending is a link; alone, only a common one, so "here.Come" passes.
+const LINK = /https?:\/\/|www\.|[\p{L}\p{N}-]\.[a-z]{2,}\/|[\p{L}\p{N}-]\.(?:be|fr|de|blog|com|net|org|jp|io|co|me|ee|ly|gg|tv|app|dev|info|biz|xyz|uk|us|shop|site|online|link|page)(?![a-z0-9])/u;
 
 // Also catches the address part of an email. Two characters minimum keeps "@ 5".
 const AT_HANDLE = /@\s?[a-z0-9_][a-z0-9_.]*[a-z0-9_]|@[\p{L}\p{N}_]{2,}/u;
 
-// Dates and year ranges are digit runs a plant may well say.
-const DATES = /(?:19|20)\d\d[-/.](?:1[0-2]|0?[1-9])[-/.](?:3[01]|[12]\d|0?[1-9])|(?:19|20)\d\d\s?[-–—~〜]\s?(?:19|20)\d\d/g;
+// Dates and year ranges are digit runs a plant may well say. One with more digits
+// against it is part of a longer number, such as a phone number, and stays.
+const YEAR = '(?:19|20)\\d\\d';
+const MONTH = '(?:1[0-2]|0?[1-9])';
+const DAY = '(?:3[01]|[12]\\d|0?[1-9])';
+const JOINER = '[\\s\\-‐-―−ー.()・]';
+const DATE_FORMS = [
+  `${YEAR}[-/.]${MONTH}[-/.]${DAY}`,
+  `${DAY}[-/.]${MONTH}[-/.]${YEAR}`,
+  `${MONTH}[-/.]${DAY}[-/.]${YEAR}`,
+  `${YEAR}\\s?[-–—~〜]\\s?${YEAR}`,
+].join('|');
+const DATES = new RegExp(`(?<!\\d${JOINER}?)(?:${DATE_FORMS})(?!${JOINER}?\\d)`, 'g');
 
 // Seven or more digits, however they are spaced or dashed (ー is often typed as one).
 const PHONE = /\d(?:[\s\-‐-―−ー.()・]{0,3}\d){6,}/;
 
-const APPS = 'insta(?:gram)?|インスタ(?:グラム)?|twitter|ツイッター|tiktok|ティックトック|snapchat|discord|ディスコード|' +
-  'telegram|whatsapp|wechat|kakao(?:talk)?|カカオ(?:トーク)?|facebook|フェイスブック|threads|youtube';
-// "line" and "x" are ordinary words, so they count only beside "ID", "account" or "follow me on".
-const SHORT_APPS = 'line|ライン|ig|fb|x|エックス';
-const APP = `(?<![a-z])(?:${APPS}|${SHORT_APPS})`;
-const NAME = '[a-z0-9_.#-]{2,}';
+// Apps with no plant meaning: naming one is enough to refuse.
+const APPS = 'insta(?:gram)?|インスタ(?:グラム)?(?!ント)|ig|fb|twitter|ツイッター|tiktok|ティックトック|snapchat|discord|ディスコード|' +
+  'telegram|whatsapp|wechat|kakao(?:talk)?|カカオトーク|facebook|フェイスブック|youtube';
+// Ordinary words too (カカオ is also cacao), so they count only beside a handle or an invitation.
+const WORDS = 'line|ライン|x|エックス|threads|カカオ';
+const APP = `(?<![a-z])(?:${APPS}|${WORDS})`;
 
 const APP_HANDLES = [
-  // LINE ID: mochi, インスタのアカウントは mochi
-  new RegExp(`${APP}\\s*の?\\s*(?:id|handle|account|user\\s?name|アカウント|アカ)\\s*(?:is|は|:|=)?\\s*${NAME}`),
-  // insta: mochi
-  new RegExp(`(?<![a-z])(?:${APPS}|ig|fb)\\s*[:=]\\s*${NAME}`),
-  // my discord is mochi#12, インスタでmochi_leaf
-  new RegExp(`(?<![a-z])(?:${APPS})\\s*(?:is|は|で|の)?\\s*[a-z0-9.]*[_#0-9][a-z0-9_.#]+`),
+  new RegExp(`(?<![a-z])(?:${APPS})(?![a-z])`),
+  // LINE ID: mochi, カカオのアカウントは mochi
+  new RegExp(`${APP}\\s*の?\\s*(?:id|handle|account|user\\s?name|アカウント|アカ)\\s*(?:is|は|:|=)?\\s*[a-z0-9_.#-]{2,}`),
+  // LINE: mochi0812, LINEはmochi. A following word means a sentence, not a name.
+  /(?<![a-z])(?:line|ライン)\s*(?:は|:|=)\s*[a-z][a-z0-9_.#-]{2,}(?![a-z0-9_.#-]|\s*[a-z])/,
   new RegExp(`(?:follow|add|dm|find|message)\\s+me\\s+on\\s+${APP}(?![a-z])`),
 ];
 

@@ -1,4 +1,4 @@
-// Intent (WASH-7 goal; vault/features/plant-voice.md, "Guardrails"): an owner's
+// Intent (vault/features/plant-voice.md, "Guardrails"): an owner's
 // edit cannot carry links, emails, phone numbers or social handles, written the
 // English way or the Japanese way, so it is not a person-to-person channel.
 import { assertEquals } from '@std/assert';
@@ -15,6 +15,10 @@ const REFUSED: Record<string, string[]> = {
     '詳しくはexample.comへ',
     'モチドットコムじゃなくてmochiドットコム',
     'linktr.ee/mochi',
+    'youtu.be/abc123',
+    'mochi.fr',
+    'mochi.blog/garden',
+    'mochi.garden/leaf',
   ],
   an_email_address: [
     'Write to mochi@example.com',
@@ -29,6 +33,8 @@ const REFUSED: Record<string, string[]> = {
     '555-0123 is my pot line',
     '電話は０９０ー１２３４ー５６７８だよ',
     '09012345678にかけて',
+    '090-1980-2015',
+    '090 1980-2015',
   ],
   a_social_handle: [
     'I am @mochi_leaf over there',
@@ -40,6 +46,10 @@ const REFUSED: Record<string, string[]> = {
     'ラインのIDはmochi0812だよ',
     'インスタのアカウントは mochileaf',
     'インスタでmochi_leafを探して',
+    'My insta is mochileaf',
+    'インスタはmochileaf',
+    'LINE: mochi0812',
+    'LINEはmochi0812',
   ],
 };
 
@@ -64,6 +74,12 @@ const ALLOWED = [
   '死ぬかと思った、みんな見てたでしょ？——あ、お水。……わざとだけど？',
   'ラインが入った葉っぱ、見て。',
   '葉っぱ、閉じまーす。おやすみ。',
+  'The repot was on 18.12.2026, I remember.',
+  'New pot since 12-18-2026.',
+  'カカオは30cm',
+  'このラインは3cmだよ',
+  'インスタントの肥料はいらないよ。',
+  'Thin threads of root, everywhere.',
 ];
 
 Deno.test('should_allow_text_when_it_is_an_ordinary_plant_line', () => {

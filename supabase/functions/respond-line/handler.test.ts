@@ -1,5 +1,4 @@
-// Intent: WASH-7 goal ("Send, Edit and Keep quiet for a waiting draft"); the
-// draft states are in vault/features/plant-voice.md, "Draft states".
+// Intent: vault/features/plant-voice.md, "Draft states" and "Answering a draft".
 import { assertEquals } from '@std/assert';
 
 import { createRespondLineHandler, type RespondLineDeps } from './handler.ts';

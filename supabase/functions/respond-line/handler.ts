@@ -54,6 +54,38 @@ function readAnswer(input: unknown): Answer | BadRequest {
   return { lineId, action, body: text };
 }
 
+/** Null when the edited text may be posted. */
+async function refuseEdit(text: string, checkText: Classifier): Promise<Response | null> {
+  // The refusal is the same for both checks and says nothing about why.
+  const refused = () => json({ error: 'text_flagged' }, 422);
+  if (containsContactDetails(text)) {
+    return refused();
+  }
+  const verdict = await moderateText(text, checkText);
+  if (verdict.allowed) {
+    return null;
+  }
+  return verdict.reason === 'unavailable' ? json({ error: 'moderation_unavailable' }, 503) : refused();
+}
+
+const closed = () => json({ error: 'draft_closed' }, 409);
+
+/** Writes the answer to a draft its owner may still answer. */
+async function applyAnswer(answer: Answer, deps: RespondLineDeps): Promise<Response> {
+  const { lineId } = answer;
+  if (answer.action === 'keep_quiet') {
+    return (await deps.keepQuiet(lineId)) ? json({ id: lineId, status: 'kept_quiet' }, 200) : closed();
+  }
+  const editedBody = answer.action === 'edit' ? answer.body : undefined;
+  if (editedBody !== undefined) {
+    const refusal = await refuseEdit(editedBody, deps.checkText);
+    if (refusal !== null) {
+      return refusal;
+    }
+  }
+  return (await deps.postDraft(lineId, editedBody)) ? json({ id: lineId, status: 'posted' }, 200) : closed();
+}
+
 /** The owner's answer to a waiting draft: Send, Edit or Keep quiet. */
 export function createRespondLineHandler(deps: RespondLineDeps) {
   return async (request: Request): Promise<Response> => {
@@ -80,29 +112,6 @@ export function createRespondLineHandler(deps: RespondLineDeps) {
       return json({ error: 'forbidden' }, 403);
     }
 
-    const closed = () => json({ error: 'draft_closed' }, 409);
-    if (!line.waiting) {
-      return closed();
-    }
-
-    if (answer.action === 'keep_quiet') {
-      return (await deps.keepQuiet(answer.lineId)) ? json({ id: answer.lineId, status: 'kept_quiet' }, 200) : closed();
-    }
-
-    let editedBody: string | undefined;
-    if (answer.action === 'edit') {
-      // The refusal is the same for both checks and says nothing about why.
-      const refused = () => json({ error: 'text_flagged' }, 422);
-      if (containsContactDetails(answer.body)) {
-        return refused();
-      }
-      const verdict = await moderateText(answer.body, deps.checkText);
-      if (!verdict.allowed) {
-        return verdict.reason === 'unavailable' ? json({ error: 'moderation_unavailable' }, 503) : refused();
-      }
-      editedBody = answer.body;
-    }
-
-    return (await deps.postDraft(answer.lineId, editedBody)) ? json({ id: answer.lineId, status: 'posted' }, 200) : closed();
+    return line.waiting ? applyAnswer(answer, deps) : closed();
   };
 }

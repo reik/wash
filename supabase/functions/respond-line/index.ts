@@ -40,7 +40,7 @@ const deps: RespondLineDeps = {
     // lines_current reads a draft past its expiry as expired.
     const { data, error } = await admin
       .from('lines_current')
-      .select('status, plants (owner_id)')
+      .select('status, moderation_status, plants (owner_id)')
       .eq('id', lineId)
       .maybeSingle();
     if (error) {
@@ -50,7 +50,9 @@ const deps: RespondLineDeps = {
       return null;
     }
     const plant = data.plants as unknown as { owner_id: string };
-    return { ownerId: plant.owner_id, waiting: data.status === 'awaiting_owner' };
+    // The same conditions as answerDraft's update.
+    const waiting = data.status === 'awaiting_owner' && data.moderation_status === 'pass';
+    return { ownerId: plant.owner_id, waiting };
   },
 
   checkText: createClaudeClassifier({

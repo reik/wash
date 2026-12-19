@@ -107,12 +107,12 @@ Built in the database, and the server side of the owner's answer (`respond-line`
 ### Answering a draft
 Lines now come from drafts. The older `create-line` gate, which saves a line the owner wrote, is left as it is; no app screen calls it.
 
-`respond-line` takes `lineId`, an `action` (`send`, `edit`, `keep_quiet`) and, for an edit, `body`. Only the plant's current owner may answer, and only a waiting draft that has not expired.
+`respond-line` takes `lineId`, an `action` (`send`, `edit`, `keep_quiet`) and, for an edit, `body`. Only the plant's current owner may answer, and only a waiting draft that has not expired and is marked as passed the text check (`moderation_status` `pass`). Whatever drafts a line must set that mark.
 
 | Answer | Result |
 |---|---|
 | Send | `posted`, sent time set |
-| Edit | At most 120 characters. Links, emails, phone numbers and social handles are refused (English and Japanese forms), then the text check runs. On pass the edit is posted and the AI's text is kept |
+| Edit | At most 120 characters. Links, emails, phone numbers and social handles are refused (English and Japanese forms; naming an app such as Instagram is enough), then the text check runs. On pass the edit is posted and the AI's text is kept |
 | Keep quiet | `kept_quiet` |
 
 | Code | Error | When |
