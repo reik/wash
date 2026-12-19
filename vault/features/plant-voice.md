@@ -123,7 +123,7 @@ Lines now come from drafts. The older `create-line` gate, which saves a line the
 | 422 | `text_flagged` | An edit was refused; no reason is given |
 | 503 | `moderation_unavailable` | The text check could not run; nothing is posted |
 
-A bad request gets 400. The contact rules catch the usual spellings, not every disguise (spelled-out numbers, spaced letters).
+A bad request gets 400. The contact rules catch the usual spellings, not every disguise (spelled-out numbers, spaced letters, a plain-letter name after LINE or X such as "LINE: mochi").
 
 ## Personality engine
 **Layer 1: species temperament** (curated table; start with about 50 common houseplants plus each year's Sprout Day species):

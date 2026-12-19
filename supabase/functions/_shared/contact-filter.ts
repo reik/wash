@@ -33,20 +33,25 @@ const DATES = new RegExp(`(?<!\\d${JOINER}?)(?:${DATE_FORMS})(?!${JOINER}?\\d)`,
 // Seven or more digits, however they are spaced or dashed (ー is often typed as one).
 const PHONE = /\d(?:[\s\-‐-―−ー.()・]{0,3}\d){6,}/;
 
+// A Latin app name ends where its letters do ("install" is not insta), except before "ID".
+// Japanese writes the handle straight after a Japanese name, so those need no such end.
+const END = '(?![a-hj-z]|i(?!d))';
 // Apps with no plant meaning: naming one is enough to refuse.
-const APPS = 'insta(?:gram)?|インスタ(?:グラム)?(?!ント)|ig|fb|twitter|ツイッター|tiktok|ティックトック|snapchat|discord|ディスコード|' +
-  'telegram|whatsapp|wechat|kakao(?:talk)?|カカオトーク|facebook|フェイスブック|youtube';
+const APPS = `(?:insta(?:gram)?|ig|fb|twitter|tiktok|snapchat|discord|telegram|whatsapp|wechat|kakao(?:talk)?|facebook|youtube)${END}|` +
+  'インスタ(?:グラム)?(?!ント)|ツイッター|ティックトック|ディスコード|カカオトーク|フェイスブック';
 // Ordinary words too (カカオ is also cacao), so they count only beside a handle or an invitation.
-const WORDS = 'line|ライン|x|エックス|threads|カカオ';
+const WORDS = `(?:line|x|threads)${END}|ライン|エックス|カカオ`;
 const APP = `(?<![a-z])(?:${APPS}|${WORDS})`;
 
 const APP_HANDLES = [
-  new RegExp(`(?<![a-z])(?:${APPS})(?![a-z])`),
+  new RegExp(`(?<![a-z])(?:${APPS})`),
   // LINE ID: mochi, カカオのアカウントは mochi
   new RegExp(`${APP}\\s*の?\\s*(?:id|handle|account|user\\s?name|アカウント|アカ)\\s*(?:is|は|:|=)?\\s*[a-z0-9_.#-]{2,}`),
-  // LINE: mochi0812, LINEはmochi. A following word means a sentence, not a name.
-  /(?<![a-z])(?:line|ライン)\s*(?:は|:|=)\s*[a-z][a-z0-9_.#-]{2,}(?![a-z0-9_.#-]|\s*[a-z])/,
-  new RegExp(`(?:follow|add|dm|find|message)\\s+me\\s+on\\s+${APP}(?![a-z])`),
+  // My LINE is mochi0812: a digit or underscore marks a name, not a word.
+  new RegExp(`(?<![a-z])(?:${WORDS})\\s*(?:is(?![a-z])|は|で|の|:|=)?\\s*(?=[a-z][a-z.#-]*[0-9_])[a-z][a-z0-9_.#-]+`),
+  // LINEはmochi. Plain letters elsewhere read like ordinary words, a known limit.
+  /(?<![a-z])(?:line|ライン)\s*は\s*[a-z][a-z0-9_.#-]{2,}(?![a-z0-9_.#-]|\s*[a-z])/,
+  new RegExp(`(?:follow|add|dm|find|message)\\s+me\\s+on\\s+${APP}`),
 ];
 
 export function containsContactDetails(text: string): boolean {

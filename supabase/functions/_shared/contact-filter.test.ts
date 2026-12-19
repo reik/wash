@@ -50,6 +50,10 @@ const REFUSED: Record<string, string[]> = {
     'インスタはmochileaf',
     'LINE: mochi0812',
     'LINEはmochi0812',
+    'インスタmochi_leaf',
+    'My LINE is mochi0812',
+    'LINE: mochi0812 add me',
+    'LINEID:mochileaf',
   ],
 };
 
@@ -69,6 +73,8 @@ const ALLOWED = [
   '-6°C outside. I live on a radiator now.',
   'Nobody watered me all week lol. Grew anyway. We move.',
   'One line: I am thirsty.',
+  'One line: Thirsty.',
+  'Xmas2026 and I am still green.',
   'I like the light here.Come look.',
   'Meet me in the sun @ 5.',
   '死ぬかと思った、みんな見てたでしょ？——あ、お水。……わざとだけど？',
