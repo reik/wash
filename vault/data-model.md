@@ -1,7 +1,7 @@
 ---
 title: Data model (draft)
 created: 2026-10-08
-updated: 2026-10-08
+updated: 2026-12-18
 status: draft   # drafted 2026-10-08 by user request, ahead of the P0 gate
 ---
 
@@ -114,7 +114,7 @@ Temperament values (voice layer 1, [[plant-voice]]): `expressive · stoic · hab
 | source | `owner_log \| photo_ai \| weather \| system` | |
 | payload | jsonb | `{temp_c: -6}`, `{from_city, to_city}`, … |
 | occurred_at | timestamptz | |
-| voice_consumed | bool | draft already generated from this? |
+| voice_consumed | bool | draft already generated from this? Only the service role sets it; owners log events with it false and cannot update or delete them |
 
 Types: `photo_added · new_leaf · flower · droop · leaning · watered · repotted · moved · owner_away · weather_heatwave · weather_cold_snap · first_snow · birthday · half_birthday · trait_earned · cutting_created · handover_started · handover_completed · parent_milestone · memorial · joined_circle`.
 
@@ -168,6 +168,8 @@ Placement per the ladder in [[circles]]; run on each registration and daily by t
 ## Voice — public
 
 ### lines (the plant speaks)
+Built so far: `plant_id · author_id · body · locale · moderation_status · moderation_checked_at` and the draft lifecycle (`status · event_id · daypart · spoken_date · draft_body · posted_at · expires_at`). The chat columns come with circles.
+
 | Column | Notes |
 |---|---|
 | id · plant_id | |
@@ -177,13 +179,17 @@ Placement per the ladder in [[circles]]; run on each registration and daily by t
 | event_id? → plant_events | the real trigger (null only for handover intro) |
 | reply_to_line_id? | plot threads |
 | promoted_from_thread_id? → windowsill_threads | promote path |
-| status | `draft \| awaiting_owner \| posted \| kept_quiet \| expired \| held \| rejected` |
+| status | `awaiting_owner \| posted \| kept_quiet \| expired \| dropped`; defaults to `posted` for the line gate (`create-line`). `held` and `rejected` come with human review |
 | daypart | `morning \| daytime \| evening` |
-| spoken_date | date — with plant_id + daypart enforces **≤3 public lines/day** |
+| spoken_date | date in the owner's time zone |
+| draft_body | the AI's text as drafted, kept when the owner edits `body` |
 | moderation_status | checked twice: before the owner sees the draft, and again after edits |
-| posted_at | |
+| posted_at | when it was sent; rows from before this column use `created_at` |
+| expires_at | 24 hours after drafting, filled by the database |
 
-Indexes: `(circle_id, posted_at desc)`, partial unique `(plant_id, spoken_date, daypart) where status='posted'`.
+Indexes: partial unique `(plant_id, spoken_date, daypart) where status in ('awaiting_owner','posted')`, so one line per part of the day and **≤3 a day**. Lines from `create-line` carry no date or part of the day and are not counted. `(circle_id, posted_at desc)` comes with circles.
+
+Read through the view `lines_current`: a waiting draft past `expires_at` reads as `expired`, so no scheduler rewrites it. The stored row keeps `awaiting_owner`, so server code that answers a draft must check `expires_at`.
 
 ### line_translations
 `line_id · locale · body · moderation_status · cached_at` — pk `(line_id, locale)`. Readers see their own locale.
@@ -236,7 +242,8 @@ Pipeline state machine: rules → AI → kindness → publish / drop / human rev
 |---|---|
 | profiles | self: full; others: nickname + icon only |
 | plants | public page if owner set visibility; circle peers read circle plants; else owner only |
-| lines / translations | members of that circle/family; page lines are public |
+| lines | today: the plant's owner reads every status; an author who no longer owns the plant reads only their posted lines; clients cannot write. With circles: members of that circle/family read posted lines; page lines are public |
+| line_translations | same readers as the line |
 | windowsill_* | owner only. No exceptions |
 | handovers | participants only; claim via security-definer RPC with transfer_code |
 | moderation_checks / reports / strikes / admin_actions | admin role only |
@@ -247,7 +254,7 @@ Pipeline state machine: rules → AI → kindness → publish / drop / human rev
 plant_events row created
   → context assembled (species temperament, traits, stage, recent events, memories, recent lines)
   → AI draft (1 line)
-  → moderation_checks (rules + AI + kindness)          [fail → regenerate once → drop]
+  → moderation_checks (rules + AI + kindness)          [fail → regenerate once → dropped]
   → lines.status = awaiting_owner, push "draft waiting"
   → owner: send / edit / keep quiet (24h expiry)
   → edits re-moderated
