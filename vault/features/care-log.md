@@ -2,7 +2,7 @@
 title: Care and life-event log (F12)
 status: building   # drafting → building → review → shipped
 created: 2026-11-20
-updated: 2026-11-27
+updated: 2026-12-20
 tags: [feature, p1, plant, voice]
 serves: [every-plant-has-a-past, plant-voice]
 ---
@@ -26,6 +26,7 @@ Plant lines are only allowed to talk about real events ([[plant-voice]]). Every 
 ## How it works
 - `plant_events`: plant, type, source, optional payload, occurred time, voice flag.
 - Row-level security: owner of the plant can insert and read; nobody can update or delete.
+- The owner opens the log screen from the plant's card on the garden ([[garden-home]]).
 
 ## Risks
 | Risk | Mitigation |
@@ -37,3 +38,4 @@ Plant lines are only allowed to talk about real events ([[plant-voice]]). Every 
 - [x] Vault note, README row, kanban card
 - [x] Migration: `plant_events` with type check and owner-only insert and read (#32)
 - [x] Mobile log screen (#37)
+- [x] Open the log screen from the garden (2026-12-20)

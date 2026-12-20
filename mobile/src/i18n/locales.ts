@@ -49,6 +49,7 @@ export const translations = {
       photos: '{{count}} photos',
       latest: 'Last: {{event}}',
       noEvents: 'Nothing logged yet',
+      logEventFor: 'Log event for {{name}}',
       failed: 'Something went wrong. Please try again.',
       eventTypes: {
         watered: 'Watered',
@@ -198,6 +199,7 @@ export const translations = {
       photos: '写真 {{count}} 枚',
       latest: '最近：{{event}}',
       noEvents: 'まだ記録がありません',
+      logEventFor: '{{name}}の出来事を記録する',
       failed: 'うまくいきませんでした。もう一度お試しください。',
       eventTypes: {
         watered: '水やり',
