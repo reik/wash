@@ -9,7 +9,7 @@ import { createI18n } from '../../../../i18n';
 import { server } from '../../../../test/server';
 import { GardenList } from './GardenList';
 
-jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
+jest.mock('expo-router', () => ({ ...jest.requireActual('expo-router'), router: { push: jest.fn() } }));
 
 const ENDPOINT = `${SUPABASE_URL}/rest/v1/rpc/garden_for_owner`;
 const PLANTS = `${SUPABASE_URL}/rest/v1/plants`;
@@ -72,6 +72,7 @@ function serveGarden({ answerStatus = 200 }: { answerStatus?: number } = {}) {
 }
 
 describe('GardenList', () => {
+  // Intent: the garden home note, each plant with its latest moment.
   it('should_show_each_plant_with_its_latest_moment', async () => {
     serveGarden();
     await renderGarden();
@@ -80,6 +81,7 @@ describe('GardenList', () => {
     expect(screen.getByText('Last: Watered')).toBeTruthy();
   });
 
+  // Intent: the garden home note, the whole garden on opening, even an empty one.
   it('should_show_empty_message_when_owner_has_no_plants', async () => {
     server.use(http.post(ENDPOINT, () => HttpResponse.json([])));
     await renderGarden();
