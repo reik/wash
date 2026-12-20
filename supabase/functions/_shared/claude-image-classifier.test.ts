@@ -40,3 +40,21 @@ Deno.test('should_throw_when_api_responds_with_error_status', async () => {
 
   await assertRejects(() => classify({ mediaType: 'image/jpeg', data: 'AAAA' }));
 });
+
+// Intent: the photo check must always be able to answer. Haiku 5.5 thinks by default,
+// and thinking counts against max_tokens, so a small limit can leave no text and a
+// good photo would be refused as unavailable.
+Deno.test('should_turn_thinking_off_so_the_small_token_limit_holds_the_answer', async () => {
+  let sentBody: { thinking?: { type: string } } | undefined;
+  const classify = createClaudeImageClassifier({
+    apiKey: 'test-key',
+    fetchImpl: (_url, init) => {
+      sentBody = JSON.parse(String(init?.body));
+      return Promise.resolve(anthropicResponse('safe'));
+    },
+  });
+
+  await classify({ mediaType: 'image/png', data: 'iVBORw0KGgo=' });
+
+  assertEquals(sentBody?.thinking, { type: 'disabled' });
+});
