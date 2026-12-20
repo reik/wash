@@ -145,11 +145,18 @@ Lines now come from drafts. The older `create-line` gate, which saves a line the
 A bad request gets 400. The contact rules catch the usual spellings, not every disguise (spelled-out numbers, spaced letters, a plain-letter name after LINE or X such as "LINE: mochi").
 
 ### On the garden
-- A waiting draft sits above the plant cards: "Mochi wants to say", the line, the logged event behind it, then **Send** and **Keep quiet**. **Edit** joins when the edit screen lands. Expired drafts are not shown.
+- A waiting draft sits above the plant cards: "Mochi wants to say", the line, the logged event behind it, then **Send**, **Edit** and **Keep quiet**. Expired drafts are not shown.
 - After Send, the plant's card shows its latest sent line ("Said: …") and a short "Sent" note appears. Keep quiet removes the draft.
 - A draft that expired or was already answered disappears with a note saying so.
 - The care log is confirmed without waiting for the draft. If drafting fails, the owner sees no error.
 - The garden screen has no link to the care log screen yet.
+
+### Editing a draft
+- **Edit** opens a screen titled "Edit Mochi's line": the draft in a field, a count out of 120, the hint "No links, names or contact details.", **Send** and **Cancel**. The hint asks more than the server checks: names are not filtered.
+- The count matches `respond-line` (trimmed, an emoji is one character). Over 120 or blank, Send is off; typing is never cut short.
+- Send goes back to the garden with the "Sent" note.
+- A refused line stays on the screen: "This can't be shared here. Want to edit it?", with no reason. If the check is unavailable the screen asks to try again.
+- A draft that expired or was already answered goes back to the garden, which says it is no longer waiting.
 
 ## Personality engine
 **Layer 1: species temperament** (curated table; start with about 50 common houseplants plus each year's Sprout Day species):
@@ -205,6 +212,6 @@ A bad request gets 400. The contact rules catch the usual spellings, not every d
 - [x] Tighten the drafting prompt against invented details before drafting ships (2026-12-20, [[line-draft-check]])
 - [x] `draft-line` calls the shared drafter; a failed draft is never shown (2026-12-20)
 - [x] The app calls `draft-line` after a care log and shows the waiting draft with Send and Keep quiet (2026-12-20)
-- [ ] Edit a draft before sending it
+- [x] Edit a draft before sending it (2026-12-20)
 - [ ] Run all 40 check lines once on the final prompt before drafts reach real owners
 - [ ] Guardrail checks for drafts (invented fact, conversational feel): first live run in [[jev-checks]]; invented-fact check needs work
