@@ -6,6 +6,10 @@ export const IDENTIFICATION_MODEL = 'claude-opus-5-5';
 /** Below this confidence nothing is stored, and the owner chooses the species by hand. */
 export const MIN_CONFIDENCE = 0.5;
 
+// Opus 5.5 always thinks before it answers and thinking counts against this limit, so a
+// limit sized to the JSON alone can leave no answer at all. Only tokens used are billed.
+const MAX_TOKENS = 8192;
+
 const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
 
 export const PLANT_CATEGORIES = [
@@ -103,7 +107,7 @@ export function createClaudePlantIdentifier({ apiKey, fetchImpl }: PlantIdentifi
         },
         body: JSON.stringify({
           model: IDENTIFICATION_MODEL,
-          max_tokens: 300,
+          max_tokens: MAX_TOKENS,
           messages: [
             {
               role: 'user',
