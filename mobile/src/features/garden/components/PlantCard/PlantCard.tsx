@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Link } from 'expo-router';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { GardenPlant } from '../../../../api/garden';
@@ -22,6 +23,15 @@ export function PlantCard({ plant, said }: PlantCardProps) {
       <Text style={styles.meta}>{plant.photoCount > 0 ? t('garden.photos', { count: plant.photoCount }) : t('garden.noPhotos')}</Text>
       <Text style={styles.latest}>{latest}</Text>
       {said ? <Text style={styles.said}>{t('draft.said', { line: said })}</Text> : null}
+      <Link href={{ pathname: '/plants/log', params: { plantId: plant.plantId } }} asChild>
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={t('garden.logEventFor', { name: plant.name })}
+          style={styles.log}
+        >
+          <Text style={styles.logLabel}>{t('event.log')}</Text>
+        </Pressable>
+      </Link>
     </View>
   );
 }
@@ -48,4 +58,6 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     color: '#1f3d2b',
   },
+  log: { alignSelf: 'flex-start', justifyContent: 'center', minHeight: 44, marginTop: 4 },
+  logLabel: { fontSize: 16, fontWeight: '600', color: '#3b8660' },
 });
