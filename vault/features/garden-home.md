@@ -2,7 +2,7 @@
 title: Multi-plant garden home (F16)
 status: building   # drafting → building → review → shipped
 created: 2026-11-20
-updated: 2026-11-27
+updated: 2026-12-20
 tags: [feature, p1, home, plant]
 serves: [every-plant-has-a-past]
 ---
@@ -21,6 +21,7 @@ Serves: [[every-plant-has-a-past]] · Roadmap: [[roadmap]] (P1, step 2: F16) · 
 
 ## How it works
 - `garden_for_owner()`: owner's plants with name, stage, avatar path, latest event type and time, and photo count.
+- Each plant card has a **Log event** link that opens that plant's care log ([[care-log]]).
 
 ## Risks
 | Risk | Mitigation |
@@ -32,4 +33,5 @@ Serves: [[every-plant-has-a-past]] · Roadmap: [[roadmap]] (P1, step 2: F16) · 
 - [x] Vault note, README row, kanban card
 - [x] Migration: `garden_for_owner()` function (#34; avatar and latest event in #36)
 - [x] Mobile garden screen (#38)
+- [x] Link each plant card to its care log (2026-12-20)
 - [ ] Decide whether `/garden` becomes the home screen

@@ -149,7 +149,7 @@ A bad request gets 400. The contact rules catch the usual spellings, including a
 - After Send, the plant's card shows its latest sent line ("Said: …") and a short "Sent" note appears. Keep quiet removes the draft.
 - A draft that expired or was already answered disappears with a note saying so.
 - The care log is confirmed without waiting for the draft. If drafting fails, the owner sees no error.
-- The garden screen has no link to the care log screen yet.
+- Each plant card links to that plant's care log, so logging, and with it a draft, starts on the garden.
 
 ### Editing a draft
 - **Edit** opens a screen titled "Edit Mochi's line": the draft in a field, a count out of 120, the hint "No links, names or contact details.", **Send** and **Cancel**. The hint asks more than the server checks: names are not filtered.

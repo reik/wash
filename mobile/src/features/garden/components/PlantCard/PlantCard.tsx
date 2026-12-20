@@ -58,6 +58,13 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     color: '#1f3d2b',
   },
-  log: { alignSelf: 'flex-start', justifyContent: 'center', minHeight: 44, marginTop: 4 },
+  log: {
+    alignSelf: 'flex-start',
+    justifyContent: 'center',
+    minHeight: 44,
+    marginTop: 4,
+    // The 44-point touch area reaches into the card's padding, so the label keeps an even gap below it.
+    marginBottom: -12,
+  },
   logLabel: { fontSize: 16, fontWeight: '600', color: '#3b8660' },
 });
