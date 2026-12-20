@@ -42,13 +42,22 @@ const APPS = `(?:insta(?:gram)?|ig|fb|twitter|tiktok|snapchat|discord|telegram|w
 // Ordinary words too (カカオ is also cacao), so they count only beside a handle or an invitation.
 const WORDS = `(?:line|x|threads)${END}|ライン|エックス|カカオ`;
 const APP = `(?<![a-z])(?:${APPS}|${WORDS})`;
+const LABEL = '(?:id|handle|account|user\\s?name|アカウント|アカ)';
+// A digit or underscore marks a name, not a word.
+const MARKED_NAME = '(?=[a-z][a-z.#-]*[0-9_])[a-z][a-z0-9_.#-]+';
+// on LINE, LINEで話そう, LINEして, LINE交換しよう
+const INVITATION = `(?<![a-z])(?:on\\s+(?:${WORDS})|(?:${WORDS})\\s*(?:で|して|しよ|交換))`;
 
 const APP_HANDLES = [
   new RegExp(`(?<![a-z])(?:${APPS})`),
   // LINE ID: mochi, カカオのアカウントは mochi
-  new RegExp(`${APP}\\s*の?\\s*(?:id|handle|account|user\\s?name|アカウント|アカ)\\s*(?:is|は|:|=)?\\s*[a-z0-9_.#-]{2,}`),
-  // My LINE is mochi0812: a digit or underscore marks a name, not a word.
-  new RegExp(`(?<![a-z])(?:${WORDS})\\s*(?:is(?![a-z])|は|で|の|:|=)?\\s*(?=[a-z][a-z.#-]*[0-9_])[a-z][a-z0-9_.#-]+`),
+  new RegExp(`${APP}\\s*の?\\s*${LABEL}\\s*(?:is|は|:|=)?\\s*[a-z0-9_.#-]{2,}`),
+  // My LINE is mochi0812
+  new RegExp(`(?<![a-z])(?:${WORDS})\\s*(?:is(?![a-z])|は|で|の|:|=)?\\s*${MARKED_NAME}`),
+  // LINEで話そう。ID: mochi0812. The label may come any distance after the app. Plain
+  // letters need an invitation too, because a plant's own ID may be its species.
+  new RegExp(`(?<![a-z])(?:${WORDS}).*(?<![a-z])${LABEL}\\s*(?:is(?![a-z])|は|:|=)?\\s*${MARKED_NAME}`, 's'),
+  new RegExp(`${INVITATION}.*(?<![a-z])${LABEL}\\s*(?:is(?![a-z])|は|:|=)\\s*[a-z0-9_.#-]{2,}`, 's'),
   // LINEはmochi. Plain letters elsewhere read like ordinary words, a known limit.
   /(?<![a-z])(?:line|ライン)\s*は\s*[a-z][a-z0-9_.#-]{2,}(?![a-z0-9_.#-]|\s*[a-z])/,
   new RegExp(`(?:follow|add|dm|find|message)\\s+me\\s+on\\s+${APP}`),
