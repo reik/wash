@@ -89,7 +89,7 @@ Example homeroom:
 - **AI drafts are moderated before the owner even sees them**, and owner edits are moderated again before posting: sexual, violent, discriminatory or hurtful content never posts, and an extra kindness check catches mild unkindness. See [[content-moderation]].
 
 ### Draft states
-Built in the database, and the server side of the owner's answer (`respond-line`), on 2026-12-18. The drafting function (`draft-line`) followed on 2026-12-20 ([[#Making a draft]]); no app screen calls it yet.
+Built in the database, and the server side of the owner's answer (`respond-line`), on 2026-12-18. The drafting function (`draft-line`) and the draft card in the app followed on 2026-12-20 ([[#Making a draft]], [[#On the garden]]).
 
 | Status | Meaning |
 |---|---|
@@ -105,7 +105,7 @@ Built in the database, and the server side of the owner's answer (`respond-line`
 - Columns and rules: [[data-model]].
 
 ### Making a draft
-`draft-line` takes `eventId`; the app is to call it right after a care log. Only the plant's current owner may ask, and only for an unused owner-log event of one of the 8 care-log types.
+`draft-line` takes `eventId`; the app calls it right after a care log. Only the plant's current owner may ask, and only for an unused owner-log event of one of the 8 care-log types.
 
 - **Part of the day**, on the owner's clock (`profiles.tz`) when the draft is made: morning 04:00–11:59, daytime 12:00–17:59, evening 18:00–03:59. The hours before 04:00 carry the previous date, so one evening holds one line. A part with a waiting or sent line gets no new draft.
 - **Ceiling:** 6 drafting calls per plant per day, retries included. This day is UTC, so changing time zone cannot reset it.
@@ -143,6 +143,13 @@ Lines now come from drafts. The older `create-line` gate, which saves a line the
 | 503 | `moderation_unavailable` | The text check could not run; nothing is posted |
 
 A bad request gets 400. The contact rules catch the usual spellings, not every disguise (spelled-out numbers, spaced letters, a plain-letter name after LINE or X such as "LINE: mochi").
+
+### On the garden
+- A waiting draft sits above the plant cards: "Mochi wants to say", the line, the logged event behind it, then **Send** and **Keep quiet**. **Edit** joins when the edit screen lands. Expired drafts are not shown.
+- After Send, the plant's card shows its latest sent line ("Said: …") and a short "Sent" note appears. Keep quiet removes the draft.
+- A draft that expired or was already answered disappears with a note saying so.
+- The care log is confirmed without waiting for the draft. If drafting fails, the owner sees no error.
+- The garden screen has no link to the care log screen yet.
 
 ## Personality engine
 **Layer 1: species temperament** (curated table; start with about 50 common houseplants plus each year's Sprout Day species):
@@ -197,6 +204,7 @@ A bad request gets 400. The contact rules catch the usual spellings, not every d
 - [x] Choose the model for lines: `claude-haiku-5-5` for now ([[model-bakeoff]], 2026-12-04)
 - [x] Tighten the drafting prompt against invented details before drafting ships (2026-12-20, [[line-draft-check]])
 - [x] `draft-line` calls the shared drafter; a failed draft is never shown (2026-12-20)
-- [ ] The app calls `draft-line` after a care log and shows the waiting draft
+- [x] The app calls `draft-line` after a care log and shows the waiting draft with Send and Keep quiet (2026-12-20)
+- [ ] Edit a draft before sending it
 - [ ] Run all 40 check lines once on the final prompt before drafts reach real owners
 - [ ] Guardrail checks for drafts (invented fact, conversational feel): first live run in [[jev-checks]]; invented-fact check needs work
