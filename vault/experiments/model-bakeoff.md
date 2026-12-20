@@ -134,5 +134,5 @@ Give the scorer `out/scores.csv` only, never `out/key.json`. They fill `score` w
 - [x] Pick candidate D (dropped for the first run)
 - [x] Score (by the owner; no second scorer)
 - [x] Run, fill in the results table, write the verdict here and in the log
-- [ ] Before line drafting ships: tighten the prompt (no added details, no name label, a word limit) and re-check B on events 4, 7, 8 and 9
+- [x] Before line drafting ships: tighten the prompt (no added details, no name label, a word limit) and re-check B on events 4, 7, 8 and 9 (2026-12-20, [[line-draft-check]]; `prompt.txt` here stays as the bake-off ran it)
 - [ ] Test EN↔JA translation
