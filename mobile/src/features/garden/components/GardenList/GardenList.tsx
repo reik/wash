@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-import { useGardenLines, type AnswerNote } from '../../hooks/useDraftLines';
+import { useAnswerNote, useGardenLines } from '../../hooks/useDraftLines';
 import { useGarden } from '../../hooks/useGarden';
 import { DraftCard } from '../DraftCard/DraftCard';
 import { PlantCard } from '../PlantCard/PlantCard';
@@ -14,15 +14,15 @@ export function GardenList() {
   const garden = useGarden();
   const plants = garden.data ?? [];
   const lines = useGardenLines(plants.map((plant) => plant.plantId));
-  const [note, setNote] = useState<AnswerNote | null>(null);
+  const { note, clear } = useAnswerNote();
 
   useEffect(() => {
     if (note === null) {
       return undefined;
     }
-    const timer = setTimeout(() => setNote(null), NOTE_MS);
+    const timer = setTimeout(clear, NOTE_MS);
     return () => clearTimeout(timer);
-  }, [note]);
+  }, [note, clear]);
 
   if (garden.error) {
     return <Text style={styles.error}>{t('garden.failed')}</Text>;
@@ -47,7 +47,6 @@ export function GardenList() {
             key={draft.id}
             draft={draft}
             plantName={plants.find((plant) => plant.plantId === draft.plantId)?.name ?? ''}
-            onNote={setNote}
           />
         ))}
         {plants.map((plant) => (

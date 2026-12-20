@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { router } from 'expo-router';
 import { http, HttpResponse } from 'msw';
 import { I18nextProvider } from 'react-i18next';
 
@@ -7,6 +8,8 @@ import { SUPABASE_URL } from '../../../../api/config';
 import { createI18n } from '../../../../i18n';
 import { server } from '../../../../test/server';
 import { GardenList } from './GardenList';
+
+jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 
 const ENDPOINT = `${SUPABASE_URL}/rest/v1/rpc/garden_for_owner`;
 const PLANTS = `${SUPABASE_URL}/rest/v1/plants`;
@@ -94,7 +97,19 @@ describe('GardenList', () => {
     expect(screen.getByText('Because you logged: Watered')).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Send' })).toBeTruthy();
     expect(screen.getByRole('button', { name: 'Keep quiet' })).toBeTruthy();
-    expect(screen.queryByRole('button', { name: 'Edit' })).toBeNull();
+  });
+
+  // Intent: the approved plan's mock 1, whose Edit button opens mock 2.
+  it('should_open_the_edit_screen_with_the_draft_in_hand', async () => {
+    serveGarden();
+    await renderGarden();
+
+    await fireEvent.press(await screen.findByRole('button', { name: 'Edit' }));
+
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/drafts/edit',
+      params: { lineId: LINE_ID, name: 'Mochi', line: LINE },
+    });
   });
 
   it('should_move_a_sent_line_to_its_plant_card_and_note_it_briefly', async () => {
@@ -154,6 +169,7 @@ describe('GardenList', () => {
     expect(screen.getByText('きっかけの記録：水やり')).toBeTruthy();
     expect(screen.getByRole('button', { name: '送る' })).toBeTruthy();
     expect(screen.getByRole('button', { name: '黙っておく' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '編集' })).toBeTruthy();
   });
 
   it('should_still_show_the_plants_when_their_lines_cannot_be_read', async () => {

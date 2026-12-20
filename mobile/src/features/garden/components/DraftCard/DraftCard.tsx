@@ -1,18 +1,18 @@
+import { router } from 'expo-router';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import type { WaitingDraft } from '../../../../api/lines';
-import { useAnswerDraft, type AnswerNote } from '../../hooks/useDraftLines';
+import { useAnswerDraft } from '../../hooks/useDraftLines';
 
 interface DraftCardProps {
   draft: WaitingDraft;
   plantName: string;
-  onNote: (note: AnswerNote) => void;
 }
 
-export function DraftCard({ draft, plantName, onNote }: DraftCardProps) {
+export function DraftCard({ draft, plantName }: DraftCardProps) {
   const { t } = useTranslation();
-  const answer = useAnswerDraft(onNote);
+  const answer = useAnswerDraft();
   const respond = (action: 'send' | 'keep_quiet') => answer.mutate({ lineId: draft.id, action });
 
   return (
@@ -30,6 +30,16 @@ export function DraftCard({ draft, plantName, onNote }: DraftCardProps) {
           style={[styles.send, answer.isPending && styles.pending]}
         >
           <Text style={styles.sendLabel}>{t('draft.send')}</Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          disabled={answer.isPending}
+          onPress={() =>
+            router.push({ pathname: '/drafts/edit', params: { lineId: draft.id, name: plantName, line: draft.body } })
+          }
+          style={[styles.edit, answer.isPending && styles.pending]}
+        >
+          <Text style={styles.editLabel}>{t('draft.edit')}</Text>
         </Pressable>
         <Pressable
           accessibilityRole="button"
@@ -68,6 +78,15 @@ const styles = StyleSheet.create({
     backgroundColor: '#3b8660',
   },
   sendLabel: { color: '#ffffff', fontSize: 16, fontWeight: '600' },
+  edit: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: 20,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#c9d6cc',
+  },
+  editLabel: { color: '#1f3d2b', fontSize: 16 },
   quiet: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 8 },
   quietLabel: { color: '#3b8660', fontSize: 16, fontWeight: '600' },
   pending: { opacity: 0.5 },

@@ -56,18 +56,28 @@ export async function fetchGardenLines(plantIds: string[]): Promise<GardenLines>
   };
 }
 
-export interface AnswerDraftInput {
-  lineId: string;
-  action: 'send' | 'keep_quiet';
+export type AnswerDraftInput =
+  | { lineId: string; action: 'send' | 'keep_quiet' }
+  | { lineId: string; action: 'edit'; body: string };
+
+/** Only an edit is checked again, so only an edit can be refused or left unchecked. */
+function answerError(status: number | null, action: AnswerDraftInput['action']): string {
+  if (status === 409) {
+    return 'draft.closed';
+  }
+  if (action === 'edit' && status === 422) {
+    return 'draft.refused';
+  }
+  return action === 'edit' && status === 503 ? 'draft.unavailable' : 'draft.failed';
 }
 
-/** Sends a waiting draft or keeps it quiet. `draft.closed` means it no longer waits. */
+/** Answers a waiting draft. `draft.closed` means it no longer waits. */
 export async function answerDraft(input: AnswerDraftInput): Promise<void> {
   const { error } = await supabase.functions.invoke('respond-line', { body: input });
 
   if (error) {
-    const closed = error instanceof FunctionsHttpError && error.context.status === 409;
-    throw new Error(closed ? 'draft.closed' : 'draft.failed');
+    const status = error instanceof FunctionsHttpError ? error.context.status : null;
+    throw new Error(answerError(status, input.action));
   }
 }
 

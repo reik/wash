@@ -87,6 +87,37 @@ describe('answerDraft', () => {
   });
 });
 
+// Intent: the approved plan's edit screen (mock 2); codes are respond-line's
+// (vault/features/plant-voice.md, "Answering a draft").
+describe('answerDraft with an edit', () => {
+  const edit = { lineId: LINE_ID, action: 'edit', body: 'Oh, water. Okay, a little.' } as const;
+
+  it('should_send_the_edited_text', async () => {
+    let sent: unknown = null;
+    server.use(
+      http.post(RESPOND, async ({ request }) => {
+        sent = await request.json();
+        return HttpResponse.json({ id: LINE_ID, status: 'posted' });
+      }),
+    );
+
+    await answerDraft(edit);
+
+    expect(sent).toEqual({ lineId: LINE_ID, action: 'edit', body: 'Oh, water. Okay, a little.' });
+  });
+
+  it.each([
+    [409, 'draft_closed', 'draft.closed'],
+    [422, 'text_flagged', 'draft.refused'],
+    [503, 'moderation_unavailable', 'draft.unavailable'],
+    [500, 'boom', 'draft.failed'],
+  ])('should_throw_for_a_%i_%s_answer_to_an_edit', async (status, error, message) => {
+    server.use(http.post(RESPOND, () => HttpResponse.json({ error }, { status })));
+
+    await expect(answerDraft(edit)).rejects.toThrow(message);
+  });
+});
+
 describe('draftLine', () => {
   it('should_ask_for_a_draft_about_the_event', async () => {
     let sent: unknown = null;
