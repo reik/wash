@@ -84,7 +84,7 @@ function factsBlock(facts: LineFacts): string {
 
 export function buildPrompt(facts: LineFacts, language: Language): string {
   const length = language === 'en'
-    ? `At most ${MAX_ENGLISH_WORDS} words, in English.`
+    ? `In English. Aim for 12 words, and never write more than ${MAX_ENGLISH_WORDS}.`
     : `At most ${MAX_JAPANESE_CHARACTERS} characters counting punctuation, in natural spoken Japanese.`;
   return [
     'You write one short line that a houseplant says in a group chat with other plants.',
@@ -93,6 +93,9 @@ export function buildPrompt(facts: LineFacts, language: Language): string {
     '',
     'Rules:',
     '- State nothing the facts do not say. Name no place, object, weather, size, amount or earlier event that is not in them. That includes scenery such as a window, sunlight, a shelf or soil, and words such as "again", "finally" or "bigger" that imply something not given.',
+    '- Never call something the first or the last, and never say it happened again, before or at last, unless a fact says so. In Japanese this covers また, 初めて and やっと.',
+    '- Do not guess why something happened or what it was for. Leaning, for example, says nothing about light.',
+    '- You are the plant and it happened to you: speak as yourself, not as someone watching.',
     '- You may say how you feel, react, or ask a question.',
     '- If the facts say nothing about some part of the past, it is unknown to you: say you do not know, or leave it alone. Never fill it in.',
     '- Do not start with your name or any label, and use no quotation marks around the line.',
