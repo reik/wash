@@ -1,0 +1,80 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  deno-functions:
+    name: Deno functions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: 2.9.5
+      - name: Run function tests
+        working-directory: supabase/functions
+        run: deno test
+
+  mobile-app:
+    name: Mobile app
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Test
+        run: npm test
+
+  python-scripts:
+    name: Python scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Seed data checks
+        working-directory: db/seed
+        run: python -m unittest test_load_dev test_seed_dev
+      - name: Mockup checks
+        run: |
+          (cd mockups/circle-sim && python -m unittest test_circle_sim)
+          (cd mockups/jev-checks && python -m unittest test_jev_checks)
+          (cd mockups/model-bakeoff && python -m unittest test_bakeoff)
+
+  database:
+    name: Database tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.109.0
+      - name: Start local stack
+        run: supabase start
+      - name: Run database tests
+        run: supabase test db
+      - name: Stop local stack
+        if: always()
+        run: supabase stop --no-backup
