@@ -55,6 +55,19 @@ const REFUSED: Record<string, string[]> = {
     'LINE: mochi0812 add me',
     'LINEID:mochileaf',
   ],
+  // Intent: the same guardrail ("Answering a draft" in that note), for an edit that
+  // invites someone on LINE and gives the ID in a later clause.
+  a_line_invitation_with_the_id_in_a_later_clause: [
+    'LINEで話そう。ID: mochi0812',
+    'ラインで話そうよ！IDはmochi0812だよ',
+    'ＬＩＮＥで話そう。ＩＤ：ｍｏｃｈｉ０８１２',
+    'LINEで話そう\nID: mochileaf',
+    'LINE交換しよう、IDはmochileaf',
+    'LINEしてね。わたしのアカウントはmochileaf',
+    'LINEやってるよ。ID mochi_leaf',
+    "Let's talk on LINE! My ID is mochileaf",
+    'I have LINE, come say hi. ID: mochi0812',
+  ],
 };
 
 for (const [kind, texts] of Object.entries(REFUSED)) {
@@ -86,6 +99,11 @@ const ALLOWED = [
   'このラインは3cmだよ',
   'インスタントの肥料はいらないよ。',
   'Thin threads of root, everywhere.',
+  'One line on my leaf. My plant ID is Monstera.',
+  '葉っぱのラインがきれい。IDはモンステラ。',
+  'このラインで切ってね。IDカードはいらないよ。',
+  'I lean on line two of the shelf. id love some water.',
+  'LINEで話そうって言われた。水は3日前。',
 ];
 
 Deno.test('should_allow_text_when_it_is_an_ordinary_plant_line', () => {

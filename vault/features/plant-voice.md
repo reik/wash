@@ -142,7 +142,7 @@ Lines now come from drafts. The older `create-line` gate, which saves a line the
 | 422 | `text_flagged` | An edit was refused; no reason is given |
 | 503 | `moderation_unavailable` | The text check could not run; nothing is posted |
 
-A bad request gets 400. The contact rules catch the usual spellings, not every disguise (spelled-out numbers, spaced letters, a plain-letter name after LINE or X such as "LINE: mochi").
+A bad request gets 400. The contact rules catch the usual spellings, including an invitation on LINE with the ID in a later clause ("LINEで話そう。ID: mochi0812"). They do not catch every disguise (spelled-out numbers, spaced letters, a plain-letter name after LINE or X such as "LINE: mochi", an ID given before the app is named).
 
 ### On the garden
 - A waiting draft sits above the plant cards: "Mochi wants to say", the line, the logged event behind it, then **Send**, **Edit** and **Keep quiet**. Expired drafts are not shown.
