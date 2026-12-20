@@ -2,7 +2,7 @@
 title: Plant voice
 status: building
 created: 2026-10-02
-updated: 2026-12-18
+updated: 2026-12-20
 tags: [feature, ai, voice, personality]
 serves: [every-plant-has-a-past, sprout-day]
 ---
@@ -89,7 +89,7 @@ Example homeroom:
 - **AI drafts are moderated before the owner even sees them**, and owner edits are moderated again before posting: sexual, violent, discriminatory or hurtful content never posts, and an extra kindness check catches mild unkindness. See [[content-moderation]].
 
 ### Draft states
-Built in the database, and the server side of the owner's answer (`respond-line`), on 2026-12-18; nothing drafts yet. The drafter and its prompt are written and checked live ([[line-draft-check]]); no function calls it yet.
+Built in the database, and the server side of the owner's answer (`respond-line`), on 2026-12-18. The drafting function (`draft-line`) followed on 2026-12-20 ([[#Making a draft]]); no app screen calls it yet.
 
 | Status | Meaning |
 |---|---|
@@ -103,6 +103,25 @@ Built in the database, and the server side of the owner's answer (`respond-line`
 - The plant's owner reads all of its lines. Nobody else reads an unsent one.
 - Only the server writes lines and marks an event as used. The AI's original text is kept beside the owner's edit.
 - Columns and rules: [[data-model]].
+
+### Making a draft
+`draft-line` takes `eventId`; the app is to call it right after a care log. Only the plant's current owner may ask, and only for an unused owner-log event of one of the 8 care-log types.
+
+- **Part of the day**, on the owner's clock (`profiles.tz`) when the draft is made: morning 04:00–11:59, daytime 12:00–17:59, evening 18:00–03:59. The hours before 04:00 carry the previous date, so one evening holds one line. A part with a waiting or sent line gets no new draft.
+- **Ceiling:** 6 drafting calls per plant per day, retries included. This day is UTC, so changing time zone cannot reset it.
+- **Facts:** plant name, species, temperament, stage, city, the event and up to 5 earlier events from 30 days. Nothing about the owner.
+- **Checks:** the drafter's code checks, then the text check. A failed draft is made once more; a second failure saves a `dropped` row whose body is `[dropped]`, because the owner can read every row. The event counts as used either way. If the drafter or the text check is unavailable, nothing is saved and the event stays unused.
+
+| Code | Answer | When |
+|---|---|---|
+| 201 | `draft.id` | A draft is waiting |
+| 200 | `draft: null` with `reason` `slot_taken`, `daily_limit` or `dropped` | Nothing to show |
+| 401 | `unauthorized` | Not signed in |
+| 403 | `forbidden` | Not the owner, or no such event |
+| 409 | `event_not_draftable` | Already used, not an owner log, or another event type |
+| 503 | `drafter_unavailable` or `moderation_unavailable` | Held; nothing saved |
+
+A bad request gets 400.
 
 ### Answering a draft
 Lines now come from drafts. The older `create-line` gate, which saves a line the owner wrote, is left as it is; no app screen calls it.
@@ -177,6 +196,7 @@ A bad request gets 400. The contact rules catch the usual spellings, not every d
 - [ ] Draft the trait rule list with thresholds
 - [x] Choose the model for lines: `claude-haiku-5-5` for now ([[model-bakeoff]], 2026-12-04)
 - [x] Tighten the drafting prompt against invented details before drafting ships (2026-12-20, [[line-draft-check]])
-- [ ] `draft-line` calls the shared drafter; a failed draft is never shown
+- [x] `draft-line` calls the shared drafter; a failed draft is never shown (2026-12-20)
+- [ ] The app calls `draft-line` after a care log and shows the waiting draft
 - [ ] Run all 40 check lines once on the final prompt before drafts reach real owners
 - [ ] Guardrail checks for drafts (invented fact, conversational feel): first live run in [[jev-checks]]; invented-fact check needs work

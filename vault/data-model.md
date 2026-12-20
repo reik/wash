@@ -1,7 +1,7 @@
 ---
 title: Data model (draft)
 created: 2026-10-08
-updated: 2026-12-18
+updated: 2026-12-20
 status: draft   # drafted 2026-10-08 by user request, ahead of the P0 gate
 ---
 
@@ -181,8 +181,8 @@ Built so far: `plant_id · author_id · body · locale · moderation_status · m
 | promoted_from_thread_id? → windowsill_threads | promote path |
 | status | `awaiting_owner \| posted \| kept_quiet \| expired \| dropped`; defaults to `posted` for the line gate (`create-line`, which no app screen calls; lines now come from drafts). A draft is answered through `respond-line` ([[plant-voice#Answering a draft]]). `held` and `rejected` come with human review |
 | daypart | `morning \| daytime \| evening` |
-| spoken_date | date in the owner's time zone |
-| draft_body | the AI's text as drafted, kept when the owner edits `body` |
+| spoken_date | date in the owner's time zone; 00:00–03:59 belongs to the previous date's evening ([[plant-voice#Making a draft]]) |
+| draft_body | the AI's text as drafted, kept when the owner edits `body`; null on a `dropped` row, whose `body` is `[dropped]` |
 | moderation_status | checked twice: before the owner sees the draft, and again after edits |
 | posted_at | when it was sent; rows from before this column use `created_at` |
 | expires_at | 24 hours after drafting, filled by the database |
@@ -190,6 +190,9 @@ Built so far: `plant_id · author_id · body · locale · moderation_status · m
 Indexes: partial unique `(plant_id, spoken_date, daypart) where status in ('awaiting_owner','posted')`, so one line per part of the day and **≤3 a day**. Lines from `create-line` carry no date or part of the day and are not counted. `(circle_id, posted_at desc)` comes with circles.
 
 Read through the view `lines_current`: a waiting draft past `expires_at` reads as `expired`, so no scheduler rewrites it. The stored row keeps `awaiting_owner`, so server code that answers a draft must check `expires_at`.
+
+### draft_calls
+`plant_id · day (UTC) · calls` — pk `(plant_id, day)`. Counts drafting calls toward the ceiling of 6 per plant per day. Server only; `claim_draft_call` takes one, and `save_draft_line` saves a draft and marks its event used in one step.
 
 ### line_translations
 `line_id · locale · body · moderation_status · cached_at` — pk `(line_id, locale)`. Readers see their own locale.
