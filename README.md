@@ -9,6 +9,6 @@ The app is being built here too. Start with [the status table](vault/README.md).
 cd supabase/functions && deno task test
 ```
 
-`draft-line` turns a logged care event into a waiting draft; like the text checks it needs `ANTHROPIC_API_KEY` in the function's environment.
+`draft-line` turns a logged care event into a waiting draft, which the app shows on the garden to send or keep quiet; like the text checks it needs `ANTHROPIC_API_KEY` in the function's environment.
 
 The plant-line drafter's live check is in `vault/experiments/line-draft-check.md`.

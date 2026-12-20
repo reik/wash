@@ -5,9 +5,11 @@ import type { GardenPlant } from '../../../../api/garden';
 
 interface PlantCardProps {
   plant: GardenPlant;
+  /** The plant's latest sent line. */
+  said?: string;
 }
 
-export function PlantCard({ plant }: PlantCardProps) {
+export function PlantCard({ plant, said }: PlantCardProps) {
   const { t } = useTranslation();
   const latest = plant.latestEventType
     ? t('garden.latest', { event: t(`garden.eventTypes.${plant.latestEventType}`) })
@@ -19,6 +21,7 @@ export function PlantCard({ plant }: PlantCardProps) {
       <Text style={styles.meta}>{plant.city}</Text>
       <Text style={styles.meta}>{plant.photoCount > 0 ? t('garden.photos', { count: plant.photoCount }) : t('garden.noPhotos')}</Text>
       <Text style={styles.latest}>{latest}</Text>
+      {said ? <Text style={styles.said}>{t('draft.said', { line: said })}</Text> : null}
     </View>
   );
 }
@@ -36,4 +39,13 @@ const styles = StyleSheet.create({
   name: { fontSize: 18, fontWeight: '700', color: '#1f3d2b' },
   meta: { fontSize: 14, color: '#5d6b61' },
   latest: { marginTop: 4, fontSize: 14, color: '#1f3d2b' },
+  said: {
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: '#e6ece7',
+    fontSize: 14,
+    lineHeight: 20,
+    color: '#1f3d2b',
+  },
 });
