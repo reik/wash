@@ -89,7 +89,7 @@ Example homeroom:
 - **AI drafts are moderated before the owner even sees them**, and owner edits are moderated again before posting: sexual, violent, discriminatory or hurtful content never posts, and an extra kindness check catches mild unkindness. See [[content-moderation]].
 
 ### Draft states
-Built in the database, and the server side of the owner's answer (`respond-line`), on 2026-12-18; nothing drafts yet.
+Built in the database, and the server side of the owner's answer (`respond-line`), on 2026-12-18; nothing drafts yet. The drafter and its prompt are written and checked live ([[line-draft-check]]); no function calls it yet.
 
 | Status | Meaning |
 |---|---|
@@ -176,5 +176,7 @@ A bad request gets 400. The contact rules catch the usual spellings, not every d
 - [ ] Add the voice test to the Sprout Weekend pilot plan ([[sprout-day]] experiment 3)
 - [ ] Draft the trait rule list with thresholds
 - [x] Choose the model for lines: `claude-haiku-5-5` for now ([[model-bakeoff]], 2026-12-04)
-- [ ] Tighten the drafting prompt against invented details before drafting ships
+- [x] Tighten the drafting prompt against invented details before drafting ships (2026-12-20, [[line-draft-check]])
+- [ ] `draft-line` calls the shared drafter; a failed draft is never shown
+- [ ] Run all 40 check lines once on the final prompt before drafts reach real owners
 - [ ] Guardrail checks for drafts (invented fact, conversational feel): first live run in [[jev-checks]]; invented-fact check needs work

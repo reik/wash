@@ -23,7 +23,10 @@ jobs:
           deno-version: 2.9.5
       - name: Run function tests
         working-directory: supabase/functions
-        run: deno test
+        run: deno task test
+      - name: Run live-check planner tests
+        working-directory: supabase/functions
+        run: deno test --config deno.json --allow-env --allow-read ../../mockups/draft-check/
 
   mobile-app:
     name: Mobile app
