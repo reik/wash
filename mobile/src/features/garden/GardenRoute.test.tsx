@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, screen, waitFor } from '@testing-library/react-native';
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 import { http, HttpResponse } from 'msw';
 import { I18nextProvider } from 'react-i18next';
@@ -9,7 +9,7 @@ import type { TestInstance } from 'test-renderer';
 import { SUPABASE_URL } from '../../api/config';
 import GardenRoute from '../../app/garden';
 import CareLogRoute from '../../app/plants/log';
-import { createI18n } from '../../i18n';
+import { createI18n, type Locale } from '../../i18n';
 import { server } from '../../test/server';
 
 const MOCHI_ID = '11111111-1111-4111-8111-111111111111';
@@ -40,7 +40,7 @@ function clearsStatusBar(text: string): boolean {
   return view?.props.edges.top === 'additive';
 }
 
-async function openGarden() {
+async function openGarden(locale: Locale = 'en') {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
   });
@@ -49,7 +49,7 @@ async function openGarden() {
     {
       _layout: () => (
         <QueryClientProvider client={queryClient}>
-          <I18nextProvider i18n={createI18n('en')}>
+          <I18nextProvider i18n={createI18n(locale)}>
             <Stack screenOptions={{ headerShown: false }} />
           </I18nextProvider>
         </QueryClientProvider>
@@ -103,5 +103,31 @@ describe('GardenRoute', () => {
     await fireEvent.press(await screen.findByRole('button', { name: 'Log event' }));
 
     await waitFor(() => expect(logged).toEqual({ plant_id: POTHOS_ID, type: 'watered', source: 'owner_log' }));
+  });
+
+  // Intent: the care log names the plant and has a Back link to the garden, in English and Japanese.
+  it.each([
+    ['en', 'Log event for Pothos', 'Back', 'Today in my garden'],
+    ['ja', 'Pothosの出来事を記録する', '戻る', '今日のお庭'],
+  ] as const)('should_name_the_plant_on_its_care_log_and_go_back_to_the_garden_in_%s', async (locale, title, back, garden) => {
+    server.use(
+      http.post(`${SUPABASE_URL}/rest/v1/rpc/garden_for_owner`, () =>
+        HttpResponse.json([
+          gardenRow(MOCHI_ID, 'Mochi', 'Tokyo', 'JP'),
+          gardenRow(POTHOS_ID, 'Pothos', 'Paris', 'FR'),
+        ]),
+      ),
+      http.get(`${SUPABASE_URL}/rest/v1/plants`, () => HttpResponse.json([])),
+    );
+    await openGarden(locale);
+
+    await fireEvent.press(await screen.findByRole('link', { name: title }));
+    expect(await screen.findByRole('header', { name: title })).toBeTruthy();
+    expect(clearsStatusBar(back)).toBe(true);
+
+    await fireEvent.press(screen.getByRole('link', { name: back }));
+    expect(await screen.findByText(garden)).toBeTruthy();
+    // One screen left: Back closed the care log instead of stacking a second garden on it.
+    expect(router.canGoBack()).toBe(false);
   });
 });

@@ -26,7 +26,7 @@ Plant lines are only allowed to talk about real events ([[plant-voice]]). Every 
 ## How it works
 - `plant_events`: plant, type, source, optional payload, occurred time, voice flag.
 - Row-level security: owner of the plant can insert and read; nobody can update or delete.
-- The owner opens the log screen from the plant's card on the garden ([[garden-home]]).
+- The owner opens the log screen from the plant's card on the garden ([[garden-home]]). Its title names the plant, and its Back link returns to the garden.
 
 ## Risks
 | Risk | Mitigation |
@@ -39,3 +39,4 @@ Plant lines are only allowed to talk about real events ([[plant-voice]]). Every 
 - [x] Migration: `plant_events` with type check and owner-only insert and read (#32)
 - [x] Mobile log screen (#37)
 - [x] Open the log screen from the garden (2026-12-20)
+- [x] Name the plant in the log screen's title and add a Back link (2026-12-20)
