@@ -2,7 +2,7 @@
 title: Plant register (F9)
 status: building   # drafting → building → review → shipped
 created: 2026-11-20
-updated: 2026-11-27
+updated: 2026-12-21
 tags: [feature, p1, plant, core]
 serves: [every-plant-has-a-past]
 ---
@@ -38,6 +38,7 @@ Serves: [[every-plant-has-a-past]] · Roadmap: [[roadmap]] (P1, step 2: F9) · B
 - **Output:** common name, scientific name, family, order, class, category (foliage, flowering, succulent, cactus, fern, herb, tree, other), and a confidence from 0 to 1.
 - **Stored:** `species_free_text` (common name), `taxon_family`, `taxon_order`, `taxon_class`, `category`, `id_source = 'photo_api'`, `id_confidence`. The owner can correct it (`owner_correction`).
 - **Below 0.5 confidence:** nothing is stored, and the owner picks the species by hand.
+- **Token limit:** 2,048. Opus 5.5 always thinks first, and thinking counts against the limit. On six clear plant photos, replies used up to 354 tokens, and the old 300-token limit cut one off before its answer. The upload waits for this call, so the limit also keeps the longest wait under about 30 seconds.
 - **Failure:** identification is best-effort. An error or unclear answer leaves the plant unidentified and never blocks the photo.
 - **Cost:** one vision call per plant (only until it's identified), not per photo.
 
