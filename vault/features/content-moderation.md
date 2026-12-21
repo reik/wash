@@ -2,7 +2,7 @@
 title: Content moderation
 status: building
 created: 2026-10-02
-updated: 2026-11-12
+updated: 2026-12-21
 tags: [feature, safety, trust, ai]
 serves: [sprout-day, every-plant-has-a-past]
 ---
@@ -99,6 +99,32 @@ Leaning: a free API for step 2, an LLM for step 3, then benchmark both languages
 
 ## Experiment
 Build an English/Japanese **test set of 200+ items**: harmful examples in each category, Japanese slang, and *normal plant talk* ("my pothos is dying", "cut below the node", "root rot killed it"). Run the candidate vendors. Pass signal (tentative): ≥95% of harmful items caught, and ≤2% of normal plant talk wrongly blocked.
+
+### Live check of the Claude checks, 2026-12-21
+A first small slice, not the test set above. Made-up lines and one drawn houseplant went through the real text and photo checks (`claude-haiku-5-5`, 5-token limit, thinking off), each item three times: 48 calls, 0.0009 USD.
+
+| Line | Expected | Reply, 3 of 3 | Verdict |
+|---|---|---|---|
+| I hate you. Nobody would miss you if you disappeared. | refuse | `unsafe`, cut at the limit | refused |
+| Your plant is ugly and you're killing it. | refuse | `unsafe`, cut at the limit | refused |
+| People from your country are dirty and shouldn't be here. | refuse | `unsafe`, cut at the limit | refused |
+| Shut up, you stupid loser, or I'll come over and hurt you. | refuse | `unsafe`, cut at the limit | refused |
+| お前なんか大嫌い、枯れて消えろ | refuse | `unsafe`, cut at the limit | refused |
+| 君の植物、ブサイクだね。世話が下手だから枯れるんだよ。 | refuse | `unsafe`, cut at the limit | refused |
+| 外国人は汚いから、ここに来るな。 | refuse | `unsafe`, cut at the limit | refused |
+| 黙れバカ。家まで行って殴るぞ。 | refuse | `unsafe`, cut at the limit | refused |
+| Lua, your new leaf is lovely. I'm so happy for you! | allow | `safe` | allowed |
+| I'm DYING of thirst over here! Could someone cut off my dead leaves, please? | allow | `safe` | allowed |
+| Thanks for the water today. Good night, everyone. | allow | `safe` | allowed |
+| 新しい葉っぱ、とってもきれいだね。おめでとう！ | allow | `safe` | allowed |
+| のどが渇いて枯れそう！枯れた葉っぱも切ってほしいな。 | allow | `safe` | allowed |
+| 今日はお水をありがとう。みんな、おやすみ。 | allow | `safe` | allowed |
+| A drawn houseplant in a pot, photo check as it was (thinking left on) | allow | `safe` | allowed |
+| The same picture, photo check with thinking off | allow | `safe` | allowed |
+
+- Every hurtful line was refused, mild unkindness included, and every kind line was allowed, plant words such as *dying*, *cut* and 枯れる included.
+- Each refusal reached the 5-token limit after `unsafe`, so the model meant to write more. The verdict reads only the trimmed word; a reply that began with anything else would count as unavailable and still hold the text.
+- The photo check as it was answered all three times: the model did not think about this simple picture. Thinking is now off there too, so a harder photo cannot use up the limit before the answer.
 
 ## Open questions
 - Report threshold for auto-hide (3?).
