@@ -15,7 +15,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | [[report-block]] (F8) | building | Tables (#29) and report form merged; block button goes on plant pages with F4 |
 | [[care-log]] (F12) | building | Events table (#32) and log screen (#37) merged; link from each garden plant card merged (#63); plant name and Back link in review |
 | [[photo-moments]] (F11) | building | Angle groups and avatar merged (#33); same-angle overlay next |
-| [[garden-home]] (F16) | building | Function (#34), latest moment and avatar (#36) and screen (#38) merged; care log link merged (#63); status bar clearance merged (#64); decide whether `/garden` becomes home |
+| [[garden-home]] (F16) | building | Function (#34), latest moment and avatar (#36) and screen (#38) merged; care log link merged (#63); status bar clearance merged (#64); "1 photo" on one-photo cards in review; decide whether `/garden` becomes home |
 
 ## Delivery (PR by PR)
 
@@ -63,6 +63,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #64 | garden-home: keep the garden clear of the status bar | merged |
 | next | care-log: name the plant and add a Back link | in review |
 | next | content-moderation: photo check answers; live check of both checks | in review |
+| next | garden-home: "1 photo" on a plant card with one photo | in review |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.

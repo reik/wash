@@ -46,7 +46,8 @@ export const translations = {
       title: 'Today in my garden',
       empty: 'No plants yet. Register one to start.',
       noPhotos: 'No photos yet',
-      photos: '{{count}} photos',
+      photos_one: '{{count}} photo',
+      photos_other: '{{count}} photos',
       latest: 'Last: {{event}}',
       noEvents: 'Nothing logged yet',
       logEventFor: 'Log event for {{name}}',
@@ -196,6 +197,8 @@ export const translations = {
       title: '今日のお庭',
       empty: 'まだ植物がありません。登録して始めましょう。',
       noPhotos: 'まだ写真がありません',
+      // Unsuffixed on purpose. Hermes has no Intl.PluralRules, so on a phone i18next looks up photos_one for a
+      // count of 1 in every language, then this key, then English. A lone photos_other here would show English.
       photos: '写真 {{count}} 枚',
       latest: '最近：{{event}}',
       noEvents: 'まだ記録がありません',
