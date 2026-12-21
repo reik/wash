@@ -7,7 +7,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | Feature | Stage | Next action |
 |---|---|---|
 | [[app-shell]] (F1–F3) | building | Sign-in merged (#20, #21); auth gate merged (#44); sign-up screens merged (#50); sign-in now lands on the garden (#51) |
-| [[content-moderation]] (F7) | building | Text, image, photo and line gates merged (#22–#25); plant identification merged with the register (#30) |
+| [[content-moderation]] (F7) | building | Text, image, photo and line gates merged (#22–#25); plant identification merged with the register (#30); photo check thinking off and both checks tried live in review; then the English and Japanese test set |
 | [[sign-up]] (F2) | building | API and validation merged (#47); form merged (#49); sign-up and terms screens merged (#50); terms acceptance recorded server-side by a trigger (#52); the app now sends only the version; then drop the unused `profiles.terms_accepted_at` column and replace the placeholder terms |
 | [[plant-voice]] | building | Lines gated; Haiku chosen for now ([[model-bakeoff]]); draft states in the database merged (#55); lines now come from drafts; Send, Edit and Keep quiet on the server merged (#56); line drafter and prompt checked live ([[line-draft-check]], #58); `draft-line` merged (#59); garden draft card with Send and Keep quiet merged (#60); edit screen merged (#61) |
 | [[photo-upload]] (F6) | building | Storage merged (#26); upload screen (#28) merged; owner read policy for signed URLs in review (database only); then show photos in the app once you approve the mock |
@@ -62,6 +62,7 @@ Single source of truth for where each feature stands. Read it at the start of a 
 | #63 | garden-home: open the care log from a plant card | merged |
 | #64 | garden-home: keep the garden clear of the status bar | merged |
 | next | care-log: name the plant and add a Back link | in review |
+| next | content-moderation: photo check answers; live check of both checks | in review |
 
 ## Notes
 - Lower-layer PRs merged first each time; no stacked PRs.

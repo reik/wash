@@ -36,6 +36,8 @@ export function createClaudeImageClassifier({ apiKey, fetchImpl }: ClaudeImageCl
       },
       body: JSON.stringify({
         model: MODERATION_MODEL,
+        // Haiku 5.5 thinks unless told not to, and thinking would use up the limit.
+        thinking: { type: 'disabled' },
         max_tokens: 5,
         messages: [
           {
