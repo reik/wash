@@ -60,3 +60,43 @@ Deno.test('should_return_null_instead_of_throwing_when_api_fails', async () => {
 
   assertEquals(await identify({ mediaType: 'image/jpeg', data: 'AAAA' }), null);
 });
+
+// Real replies from claude-opus-5-5 to the same cactus photo. At max_tokens 300 the reply
+// spent 273 tokens thinking and stopped inside the JSON; with room it took 354 tokens.
+const CACTUS_REPLY_TOKENS = 354;
+const CACTUS_CUT_OFF = {
+  stop_reason: 'max_tokens',
+  content: [
+    { type: 'thinking', thinking: '' },
+    { type: 'text', text: '```json\n{"common_name": "Spiny Pincushion Cactus", "scient' },
+  ],
+  usage: { input_tokens: 1729, output_tokens: 300, output_tokens_details: { thinking_tokens: 273 } },
+};
+const CACTUS_ANSWERED = {
+  stop_reason: 'end_turn',
+  content: [
+    { type: 'thinking', thinking: '' },
+    {
+      type: 'text',
+      text: '{"common_name": "Rainbow Pincushion Cactus", "scientific_name": "Mammillaria rhodantha", "family": "Cactaceae", "order": "Caryophyllales", "class": "Magnoliopsida", "category": "cactus", "confidence": 0.6}',
+    },
+  ],
+  usage: { input_tokens: 1729, output_tokens: CACTUS_REPLY_TOKENS, output_tokens_details: { thinking_tokens: 256 } },
+};
+
+// Intent: a clear plant photo always gets a suggestion. Opus 5.5's thinking counts against
+// max_tokens, so a limit sized to the JSON alone ends the reply before the answer.
+Deno.test('should_suggest_a_species_when_the_model_thinks_before_answering', async () => {
+  const identify = createClaudePlantIdentifier({
+    apiKey: 'test-key',
+    fetchImpl: (_url, init) => {
+      const { max_tokens } = JSON.parse(String(init?.body));
+      const reply = max_tokens < CACTUS_REPLY_TOKENS ? CACTUS_CUT_OFF : CACTUS_ANSWERED;
+      return Promise.resolve(new Response(JSON.stringify(reply)));
+    },
+  });
+
+  const identity = await identify({ mediaType: 'image/jpeg', data: 'AAAA' });
+
+  assertEquals(identity?.scientificName, 'Mammillaria rhodantha');
+});

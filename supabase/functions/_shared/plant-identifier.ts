@@ -6,9 +6,11 @@ export const IDENTIFICATION_MODEL = 'claude-opus-5-5';
 /** Below this confidence nothing is stored, and the owner chooses the species by hand. */
 export const MIN_CONFIDENCE = 0.5;
 
-// Opus 5.5 always thinks before it answers and thinking counts against this limit, so a
-// limit sized to the JSON alone can leave no answer at all. Only tokens used are billed.
-const MAX_TOKENS = 8192;
+// Opus 5.5 always thinks before it answers, and thinking counts against this limit. On six
+// clear plant photos, replies used up to 354 tokens (up to 273 of them thinking), and a
+// 300-token limit cut one off before its answer was complete. The owner's upload waits for
+// this call, so the limit also keeps the longest wait under about 30 seconds.
+const MAX_TOKENS = 2048;
 
 const ANTHROPIC_URL = 'https://api.anthropic.com/v1/messages';
 
