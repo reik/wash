@@ -23,7 +23,7 @@ export function PlantCard({ plant, said }: PlantCardProps) {
       <Text style={styles.meta}>{plant.photoCount > 0 ? t('garden.photos', { count: plant.photoCount }) : t('garden.noPhotos')}</Text>
       <Text style={styles.latest}>{latest}</Text>
       {said ? <Text style={styles.said}>{t('draft.said', { line: said })}</Text> : null}
-      <Link href={{ pathname: '/plants/log', params: { plantId: plant.plantId } }} asChild>
+      <Link href={{ pathname: '/plants/log', params: { plantId: plant.plantId, name: plant.name } }} asChild>
         <Pressable
           accessibilityRole="link"
           accessibilityLabel={t('garden.logEventFor', { name: plant.name })}
