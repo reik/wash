@@ -22,6 +22,7 @@ Serves: [[every-plant-has-a-past]] · Roadmap: [[roadmap]] (P1, step 2: F16) · 
 ## How it works
 - `garden_for_owner()`: owner's plants with name, stage, avatar path, latest event type and time, and photo count.
 - Each plant card has a **Log event** link that opens that plant's care log ([[care-log]]).
+- The screen keeps to the phone's safe area, so its title, empty message and error start below the status bar and scrolled cards stop at its edge. The navigator hides its header, so nothing else makes room for the status bar.
 
 ## Risks
 | Risk | Mitigation |
@@ -34,4 +35,5 @@ Serves: [[every-plant-has-a-past]] · Roadmap: [[roadmap]] (P1, step 2: F16) · 
 - [x] Migration: `garden_for_owner()` function (#34; avatar and latest event in #36)
 - [x] Mobile garden screen (#38)
 - [x] Link each plant card to its care log (2026-12-20)
+- [x] Keep the garden clear of the status bar (2026-12-20)
 - [ ] Decide whether `/garden` becomes the home screen
