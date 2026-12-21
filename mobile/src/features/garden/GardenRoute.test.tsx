@@ -4,6 +4,7 @@ import { Stack } from 'expo-router';
 import { renderRouter } from 'expo-router/testing-library';
 import { http, HttpResponse } from 'msw';
 import { I18nextProvider } from 'react-i18next';
+import type { TestInstance } from 'test-renderer';
 
 import { SUPABASE_URL } from '../../api/config';
 import GardenRoute from '../../app/garden';
@@ -30,6 +31,15 @@ function gardenRow(plantId: string, name: string, city: string, countryCode: str
   };
 }
 
+/** Whether the text sits inside a native view that keeps clear of the status bar. */
+function clearsStatusBar(text: string): boolean {
+  let view: TestInstance | null = screen.getByText(text);
+  while (view !== null && view.type !== 'RNCSafeAreaView') {
+    view = view.parent;
+  }
+  return view?.props.edges.top === 'additive';
+}
+
 async function openGarden() {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -52,6 +62,22 @@ async function openGarden() {
 }
 
 describe('GardenRoute', () => {
+  // Intent: a bug fix; the garden's first line sat under the phone's status bar in every state.
+  it.each([
+    ['a_garden', () => HttpResponse.json([gardenRow(MOCHI_ID, 'Mochi', 'Tokyo', 'JP')]), 'Today in my garden'],
+    ['an_empty_garden', () => HttpResponse.json([]), 'No plants yet. Register one to start.'],
+    ['a_failed_read', () => HttpResponse.json({}, { status: 500 }), 'Something went wrong. Please try again.'],
+  ])('should_keep_%s_clear_of_the_status_bar', async (_state, answer, text) => {
+    server.use(
+      http.post(`${SUPABASE_URL}/rest/v1/rpc/garden_for_owner`, answer),
+      http.get(`${SUPABASE_URL}/rest/v1/plants`, () => HttpResponse.json([])),
+    );
+    await openGarden();
+
+    await screen.findByText(text);
+    expect(clearsStatusBar(text)).toBe(true);
+  });
+
   // Intent: an owner can open a plant's care log from the garden without typing a route.
   it('should_open_the_care_log_of_the_plant_whose_link_is_pressed', async () => {
     let logged: unknown = null;
