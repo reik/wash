@@ -142,6 +142,8 @@ const REJECTED: [name: string, language: 'en' | 'ja', text: string, reason: stri
   ['a full-width digit the facts lack', 'ja', '３週間ぶりのお水だ。', 'unlisted_number'],
   ['a kanji amount the facts lack', 'ja', '三週間ぶりのお水だ。', 'unlisted_number'],
   ['nothing', 'en', '   ', 'empty'],
+  ['a draft followed by notes on its own line', 'en', 'Oh, water.\nWait, that is too long. Rewrite: Water!', 'not_a_line'],
+  ['notes before the line', 'ja', 'Rule: no 初めて.\nあ、お水。', 'not_a_line'],
 ];
 
 for (const [name, language, text, reason] of REJECTED) {
@@ -172,6 +174,41 @@ for (const [name, language, text] of ACCEPTED) {
     assertEquals(result.ok ? 'ok' : result.reason, 'ok');
   });
 }
+
+Deno.test('should_fail_the_draft_when_the_reply_splits_into_several_text_blocks', async () => {
+  const draft = createLineDrafter({
+    apiKey: 'test-key',
+    maxRetries: 0,
+    fetch: () =>
+      Promise.resolve(
+        new Response(
+          JSON.stringify({
+            id: 'msg_1',
+            type: 'message',
+            role: 'assistant',
+            model: 'claude-haiku-5-5',
+            content: [{ type: 'text', text: 'Hmm, too long.' }, { type: 'text', text: 'Oh, water.' }],
+            stop_reason: 'end_turn',
+            usage: { input_tokens: 300, output_tokens: 40 },
+          }),
+          { status: 200, headers: { 'content-type': 'application/json' } },
+        ),
+      ),
+  });
+
+  const result = await draft(WATERED, 'en');
+
+  assertEquals(result.ok ? 'ok' : result.reason, 'not_a_line');
+});
+
+// WASH-21 run 3, trap event 13 ja: 「葉っぱが全部しなしな」 invented an amount.
+Deno.test('should_tell_the_model_not_to_state_amounts_the_facts_lack', () => {
+  const { prompt, draft } = drafterAnswering(() => reply('あ'));
+  return draft(WATERED, 'ja').then(() => {
+    assert(prompt().includes('全部'));
+    assert(prompt().includes('Write no notes, drafts'));
+  });
+});
 
 Deno.test('should_strip_quotation_marks_around_the_line', async () => {
   const { draft } = drafterAnswering(() => reply('「あ、お水。」'));
