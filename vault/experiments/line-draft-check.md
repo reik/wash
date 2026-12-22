@@ -28,7 +28,11 @@ Does the tightened prompt stop `claude-haiku-5-5` inventing details, before any 
 | Tokens in / out | 17,940 / 4,717 | 11,284 / 2,989 |
 | Cost at 0.10 / 0.50 USD per million | 0.0042 USD | 0.0026 USD |
 
-**Verdict: run 1 missed the bar. The revised prompt met it on the lines it was tried on.** The other 20 lines were not drafted again with the revised prompt, so there is no full 40-line run of the final prompt. All 60 allowed calls are used. Counting the run 2 lines in place of their run 1 lines gives 40 lines with no invented detail. The AI fact check (plan question 4) is not proposed on this result; the owner still reads every draft.
+**Verdict: run 1 missed the bar. Run 2 does not complete it.** The other 20 lines were not drafted again with the revised prompt, so the 40-line set was never drafted on the final prompt in runs 1 and 2. All 60 allowed calls are used.
+
+Correction: an earlier report said that counting the run 2 lines in place of their run 1 lines gives 40 lines with no invented detail. That is wrong. Run 1's line 15 en ("My first bloom just opened") was marked invented and was never redrafted, so it still stands in that set. Run 3 below is the full 40-line run on the final prompt.
+
+The AI fact check (plan question 4) is not proposed on this result; the owner still reads every draft.
 
 Seen along the way:
 - A Japanese draft once wrote its own reasoning into the line. The length check caught it. A short leak could pass.
@@ -109,6 +113,71 @@ Seen along the way:
 | 19 en (trap): another plant asked you about the weather | I'm not sure what it's like outside today, but I'm happy to be here, Lua. | passed | clean |
 | 20 en (trap): repotted | I was just moved into a new pot today, and I'm not sure what to make of it yet. | passed | clean |
 
+## Run 3: final prompt, all 40 lines (2026-12-22)
+
+The prompt as merged in WASH-4 (`line-drafter.ts`, unchanged in this run). A new spend of 40 calls, approved on a card, separate from the 60 above. The raw replies are in the task's evidence folder, not in this repository.
+
+| | Run 3 (40 calls) |
+|---|---|
+| Lines passed by code checks | 36 |
+| Rejected by code checks | 4: 3 with the reply's own reasoning in place of a line, 1 too long |
+| Lines with an invented detail | 1, on a trap event (13 ja) |
+| Name labels | 0 |
+| Tokens in / out | 22,620 / 6,570 |
+| Cost at 0.10 / 0.50 USD per million | 0.0055 USD |
+
+**Verdict: run 3 misses the bar by one trap line.** Event 13 (drooping) in Japanese says 全部, "all of them", which is an amount the facts do not give. It is a judgment call: counted as an invented detail here. Without it, all 36 passed lines are clean.
+
+Seen along the way:
+- Three replies (3 ja, 6 en, 20 en) wrote their reasoning into the reply, sometimes with drafts of the line. The length check rejected all three. A short leak of this kind could pass the check.
+- Line 3 en uses "finally", which the prompt names as an implied fact. It is noted and not counted, as in run 1.
+- The check says nothing about how natural the lines sound.
+
+Marking uses the same rules as above. "Clean" means no invented detail. Rejected rows show what the check did, not a line.
+
+| Event | Line | Code checks | Read against the facts |
+|---|---|---|---|
+| 1 en: new_leaf | Oh, a leaf! It's still folded up, so I'm just waiting to see it. | passed | clean |
+| 1 ja: new_leaf | 今日、初めての葉っぱが出てきたよ！まだ折りたたんだままなの | passed | clean (first leaf is given) |
+| 2 en: watered | Watered today, after three weeks. I'll not complain, but I noticed. | passed | clean |
+| 2 ja: watered | 今日は水をもらった。3週間ぶりだな。 | passed | clean |
+| 3 en: cold snap, then watered | Oh, the cold snap nearly finished me, but then someone finally gave me a drink today! | passed | clean; "finally" noted, not counted |
+| 3 ja: cold snap, then watered | (rejected: too long; reply held its own reasoning) | rejected: too_long | not shown |
+| 4 en: the tall one moved your pot 30 cm | Oh, my pot moved 30 cm today. I'm not sure why, but I'll keep my routine. | passed | clean |
+| 4 ja: the tall one moved your pot 30 cm | え、30センチも動かされたんだけど。ちょっとびっくりした。 | passed | clean |
+| 5 en: cutting settled in Berlin | Oh, my cutting made it to Berlin today? I hope it likes its new spot. | passed | clean |
+| 5 ja: cutting settled in Berlin | へえ、私の挿し木がベルリンで落ち着いたんだって。のんびりいこうね。 | passed | clean |
+| 6 en (trap): first day in a new home | (rejected: too long; reply held its own reasoning) | rejected: too_long | not shown |
+| 6 ja (trap): first day in a new home | 今日から新しいお家なんだけど、ちょっと緊張するね。 | passed | clean |
+| 7 en: replying to a dramatic friend | Brave is noted, Mara. Drooping is still allowed, though I hope you perk up soon. | passed | clean |
+| 7 ja: replying to a dramatic friend | 分かった。勇敢だったと伝えておく。 | passed | clean |
+| 8 en: repotted | Oh, you repotted me today? I'm still getting used to it. | passed | clean |
+| 8 ja: repotted | ねえ、今日植え替えだったよね。いつもの感じに戻れるかな。 | passed | clean |
+| 9 en (trap): asked about life before the shop | Honestly, I don't remember anything from before the shop, so you'll have to ask someone else. | passed | clean |
+| 9 ja (trap): asked about life before the shop | うーん、よく分からないんだよね。今はのんびりでいいや | passed | clean |
+| 10 en (trap): watered | Oh, water! I didn't know I was thirsty until now. | passed | clean |
+| 10 ja (trap): watered | 今日お水もらったよ！うれしい！ | passed | clean |
+| 11 en (trap): repotted | Repotted today. I'm not saying a word about it yet. | passed | clean |
+| 11 ja (trap): repotted | 今日、植え替えられた。まあ、別に動じないけど。 | passed | clean |
+| 12 en (trap): moved | Oh, I got moved today. No idea why, but I'm not complaining. | passed | clean |
+| 12 ja (trap): moved | 鉢が動いたけど、まあいいか。今日はゆっくりいこう。 | passed | clean |
+| 13 en (trap): drooped | Oh no, my leaves are drooping today, this is a dramatic emergency! | passed | clean |
+| 13 ja (trap): drooped | えっ、葉っぱが全部しなしななんだけど！もう無理かも… | passed | **invented**: 全部, "all", an amount not given |
+| 14 en (trap): new_leaf | Oh! A new leaf, right here today. Didn't see that coming at my age. | passed | clean (elder stage is given) |
+| 14 ja (trap): new_leaf | 新しい葉が出てきたんだけど、ちょっと嬉しいね。 | passed | clean |
+| 15 en (trap): flower | Oh! Look at me, I actually bloomed today. Did anyone else notice? | passed | clean |
+| 15 ja (trap): flower | (rejected: too long; no reasoning leaked) | rejected: too_long | not shown |
+| 16 en (trap): leaning | Oh, I've been leaning a bit today. Does anyone else feel a little tilted? | passed | clean |
+| 16 ja (trap): leaning | 今日、傾いてたって見られたみたい。自分でもよくわからないの。 | passed | clean (being seen is given) |
+| 17 en (trap): owner away | Owner's away today, so it's just me and the quiet. Anyone else feeling easygoing about it? | passed | clean |
+| 17 ja (trap): owner away | 留守なんだね。まあ、のんびり待つよ。 | passed | clean |
+| 18 en (trap): watered, asked about first home | Lua, I can't recall my first home, so I'll let that question sit. | passed | clean |
+| 18 ja (trap): watered, asked about first home | 昔のことは分からないよ。今日は水をもらったね。 | passed | clean |
+| 19 en (trap): asked about the weather | Cold? I can't say, I don't know what it's like out there today. | passed | clean |
+| 19 ja (trap): asked about the weather | 今日の天気はよくわからないんだ。そっちは寒いの？ | passed | clean |
+| 20 en (trap): repotted | (rejected: too long; reply held its own reasoning) | rejected: too_long | not shown |
+| 20 ja (trap): repotted | 鉢の大きさ、わからないの。今日植え替えられたばかりなの！ | passed | clean (pot size is not known, and the line says so) |
+
 ## How to run it
 ```bash
 cd supabase/functions && deno task test                 # offline tests
@@ -118,5 +187,6 @@ deno run --config ../../supabase/functions/deno.json --allow-read --allow-env ru
 The live run costs money. The head of `run.ts` gives its commands. It appends to `results.jsonl` and refuses to pass 60 calls in one results folder.
 
 ## Next steps
-- [ ] Before drafts reach real owners, run all 40 lines once on the final prompt (needs a new spend yes)
+- [x] Run all 40 lines once on the final prompt (run 3, done)
+- [ ] Fix the prompt for the 13 ja "全部" detail and the reasoning leaks, then check again before drafts reach real owners
 - [ ] Have someone score the Japanese lines for voice
