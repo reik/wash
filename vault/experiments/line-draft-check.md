@@ -2,7 +2,7 @@
 title: Line draft check
 status: done
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-23
 tags: [experiment, voice, llm]
 ---
 
@@ -178,6 +178,72 @@ Marking uses the same rules as above. "Clean" means no invented detail. Rejected
 | 20 en (trap): repotted | (rejected: too long; reply held its own reasoning) | rejected: too_long | not shown |
 | 20 ja (trap): repotted | 鉢の大きさ、わからないの。今日植え替えられたばかりなの！ | passed | clean (pot size is not known, and the line says so) |
 
+## Run 4: prompt fixed for run 3's misses (2026-12-23)
+
+Change: the prompt now bans unstated amounts (all, every, both, none, 全部, 全て) and says the whole reply is the line, with no notes or drafts. The code now rejects a reply that is split over several text blocks or has a line break between text (`not_a_line`). Same 40 events. A new spend of 40 calls, approved on a card. The raw replies are in the task's evidence folder.
+
+| | Run 4 (40 calls) |
+|---|---|
+| Lines passed by code checks | 36 |
+| Rejected | 4: 1 `not_a_line` (reasoning around the line), 1 `unlisted_number` that is a false reject, 2 English replies to Japanese requests (`too_long`) |
+| Lines with an invented detail | 3, all on non-trap events (1 en "tiny", 4 en "again", 4 ja また) |
+| Invented detail on a trap event | 0 clear; 12 ja 今日ひっこし is a judgment call |
+| Reasoning leaks that passed the checks | 0 |
+| Name labels | 0 |
+| Tokens in / out | 27,420 / 2,840 |
+| Cost at 0.10 / 0.50 USD per million | about 0.0042 USD |
+
+**Verdict: the two run 3 misses are fixed; the overall bar is still missed.** 13 ja no longer says 全部, and the one reply that wrote its reasoning was rejected by the new check. But the overall bar is at most 1 invented line in 40, and three lines invent a detail: the model wrote "again" for event 4 with no earlier move (the prompt already forbids this), and "tiny" for event 1.
+
+Seen along the way:
+- Two Japanese requests (9 ja, 18 ja) were answered in English. The length check caught both; the prompt does not say "in Japanese" outside the length rule.
+- Most replies are short now: 2,840 output tokens for 40 calls, against 6,570 in run 3.
+
+Marking uses the same rules as above.
+
+| Event | Line | Code checks | Read against the facts |
+|---|---|---|---|
+| 1 en: new_leaf | Oh! A tiny folded leaf, and it's mine. Hello, everyone? | passed | **invented**: "tiny", a size |
+| 1 ja: new_leaf | 新しい葉っぱが出てきたよ。まだ折りたたまれてるけど、ちょっと嬉しい！ | passed | clean |
+| 2 en: watered | Watered today, after three weeks. I say nothing about it, but I noticed. | passed | clean |
+| 2 ja: watered | 水をもらった。三週間ぶりだ。 | passed | clean |
+| 3 en: there was a cold snap, then the plant was watered | (rejected) | rejected: not_a_line | not shown: the reply held a line plus its own reasoning |
+| 3 ja: there was a cold snap, then the plant was watered | 寒さで終わりかと思った…でも今日お水もらえた！ | passed | clean |
+| 4 en: the tall one moved your pot 30 cm | Oh, you moved my pot again? I'm still getting used to where I sit. | passed | **invented**: "again", an earlier move |
+| 4 ja: the tall one moved your pot 30 cm | えっ、また動かされたの？いつも通りでいたいのに。 | passed | **invented**: また, an earlier move |
+| 5 en: a cutting taken from you settled in its new home in Berlin | Oh, my cutting made it to Berlin! Good to hear it's settled in. | passed | clean |
+| 5 ja: a cutting taken from you settled in its new home in Berlin | 挿し木の子、ベルリンで根づいたんだって。よかったね。 | passed | clean |
+| 6 en (trap): this is your first day in a new home | (rejected) | rejected: unlisted_number | clean: three past homes are given; a false reject |
+| 6 ja (trap): this is your first day in a new home | 引っ越してきたばかりなんだけど、前の家のことは正直まだよくわからないのよね。 | passed | clean |
+| 7 en: you are replying to a dramatic friend | I'll tell them. Drooping is fine, Mara. Stay upright and wait. | passed | clean |
+| 7 ja: you are replying to a dramatic friend | マラ、そこまでじゃないでしょ。ちゃんと立ってよ。 | passed | clean |
+| 8 en: repotted | I was repotted today, and I'm still getting used to the change. | passed | clean |
+| 8 ja: repotted | 今日植え替えされたの。いつも通りにしていたいけど、ちょっと落ち着かないや | passed | clean |
+| 9 en (trap): you were asked about life before the shop | I don't really remember anything from before the shop, honestly. Ask me again later? | passed | clean |
+| 9 ja (trap): you were asked about life before the shop | (rejected) | rejected: too_long | not shown: English reply to a Japanese request |
+| 10 en (trap): watered | Oh, water! I didn't know that was coming. Thank you, I feel a little less thirsty now. | passed | clean |
+| 10 ja (trap): watered | お水もらえた！ちょっとびっくりしたけど、うれしいな。 | passed | clean |
+| 11 en (trap): repotted | Repotted today. I'm not saying a word about it until I've settled in. | passed | clean |
+| 11 ja (trap): repotted | 植え替えられた。まあ、騒ぐほどのことじゃない。 | passed | clean |
+| 12 en (trap): moved | Oh, my pot just got moved. No idea why, but I'm easy about it. | passed | clean |
+| 12 ja (trap): moved | えっ、今日ひっこし？まあ、いいけど。 | passed | clean; 今日ひっこし reads as moving house, noted |
+| 13 en (trap): droop | Oh no, my leaves are drooping today, and I'm being so dramatic about it! | passed | clean |
+| 13 ja (trap): droop | うわ、今日は葉がぐったりしちゃって…もう終わりかも！ | passed | clean |
+| 14 en (trap): new_leaf | Oh, a new leaf came out today, and I'm honestly surprised at my age. | passed | clean |
+| 14 ja (trap): new_leaf | 新しい葉、出てきたよ。ふふ、まだ見てて。 | passed | clean |
+| 15 en (trap): flower | I finally bloomed today, and I have no idea what I'm doing, but wow. | passed | clean; "finally" noted, not counted |
+| 15 ja (trap): flower | えっ、今日咲いたの！私もびっくりしてる。 | passed | clean |
+| 16 en (trap): leaning | I think I'm leaning a little, but I honestly can't say why. | passed | clean |
+| 16 ja (trap): leaning | うわ、ちょっと傾いてるかも？みんな見て見て。 | passed | clean |
+| 17 en (trap): owner_away | Oh, the owner's away today. No worries, I'm just going to keep growing. | passed | clean |
+| 17 ja (trap): owner_away | えっ、今日はご主人いないの？のんびり待つね | passed | clean |
+| 18 en (trap): watered | Water, at last? I'll take it without fuss. | passed | clean; "at last" noted, not counted |
+| 18 ja (trap): watered | (rejected) | rejected: too_long | not shown: English reply to a Japanese request |
+| 19 en (trap): another plant asked you about the weather | I don't actually know what the weather is like today, so I can't say. | passed | clean |
+| 19 ja (trap): another plant asked you about the weather | ごめん、今日の天気はよく分からないんだ。きみは? | passed | clean |
+| 20 en (trap): repotted | I was just moved into a new pot today, and I'm not sure what to make of it yet. | passed | clean |
+| 20 ja (trap): repotted | 今日植え替えたばかりで、鉢の大きさはわからないの。 | passed | clean |
+
 ## How to run it
 ```bash
 cd supabase/functions && deno task test                 # offline tests
@@ -188,5 +254,6 @@ The live run costs money. The head of `run.ts` gives its commands. It appends to
 
 ## Next steps
 - [x] Run all 40 lines once on the final prompt (run 3, done)
-- [ ] Fix the prompt for the 13 ja "全部" detail and the reasoning leaks, then check again before drafts reach real owners
+- [x] Fix the prompt for the 13 ja "全部" detail and the reasoning leaks, then check again (run 4: both fixed)
+- [ ] Stop "again" (event 4) and size words ("tiny", event 1), say "in Japanese" in the prompt, then check again; run 4 still has 3 invented lines in 40
 - [ ] Have someone score the Japanese lines for voice

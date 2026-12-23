@@ -46,7 +46,7 @@ export interface Usage {
   outputTokens: number;
 }
 
-export type CheckFailure = 'empty' | 'too_long' | 'name_label' | 'unlisted_number';
+export type CheckFailure = 'empty' | 'not_a_line' | 'too_long' | 'name_label' | 'unlisted_number';
 
 export type DraftResult =
   | { ok: true; line: string; usage: Usage }
@@ -94,6 +94,7 @@ export function buildPrompt(facts: LineFacts, language: Language): string {
     'Rules:',
     '- State nothing the facts do not say. Name no place, object, weather, size, amount or earlier event that is not in them. That includes scenery such as a window, sunlight, a shelf or soil, and words such as "again", "finally" or "bigger" that imply something not given.',
     '- Never call something the first or the last, and never say it happened again, before or at last, unless a fact says so. In Japanese this covers また, 初めて and やっと.',
+    '- Say nothing about how many or how much unless a fact says so. That includes "all", "every", "both", "none", "a lot" and, in Japanese, 全部, 全て, すべて and 全然.',
     '- Do not guess why something happened or what it was for. Leaning, for example, says nothing about light.',
     '- You are the plant and it happened to you: speak as yourself, not as someone watching.',
     '- You may say how you feel, react, or ask a question.',
@@ -104,7 +105,7 @@ export function buildPrompt(facts: LineFacts, language: Language): string {
     '- Sound like someone talking: asides, questions, interruptions. Not a caption or a fortune cookie.',
     '- Stay in your stage and, when one is set, your temperament.',
     '- Be kind. Mock no plant or person.',
-    'Reply with the line only.',
+    'Your whole reply is the line itself. Write no notes, drafts, second attempts or comments about these rules, even if your first idea is too long or breaks a rule: just write a shorter, simpler line.',
     '',
     factsBlock(facts),
   ].join('\n');
@@ -194,13 +195,13 @@ export function createLineDrafter(options: LineDrafterOptions) {
     }
 
     const usage = { inputTokens: response.usage.input_tokens, outputTokens: response.usage.output_tokens };
-    const line = cleanLine(
-      response.content.flatMap((block) => (block.type === 'text' ? [block.text] : [])).join(''),
-    );
+    const texts = response.content.flatMap((block) => (block.type === 'text' ? [block.text] : []));
+    const line = cleanLine(texts.join(''));
     if (response.stop_reason !== 'end_turn') {
       return { ok: false, reason: response.stop_reason === 'refusal' ? 'refused' : 'truncated', line, usage };
     }
-    const failure = checkLine(line, language, facts);
+    // A line is one sentence run; a reply with line breaks or several text blocks is notes or drafts around it.
+    const failure = texts.length > 1 || /\S\s*\n\s*\S/.test(texts.join('')) ? 'not_a_line' as const : checkLine(line, language, facts);
     return failure ? { ok: false, reason: failure, line, usage } : { ok: true, line, usage };
   };
 }
